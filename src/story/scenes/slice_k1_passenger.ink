@@ -1,78 +1,95 @@
 === slice_k1_passenger_scene ===
-[STUB] The berth lights hum over a long cold bay. A transfer clerk waits beside the gate with a courier booking to a relief hab on the lane. At the berth office, a writ clerk lays a creditor’s collection writ across that booking. The gate officer keeps a hand on the closed gate. Beyond it, a fast unmarked hull scans the berth once and leaves. Nothing on the booking says why that hull came. # bg:berths
-[STUB] The passenger has no cargo for your crew to sign for. The writ clerk wants either a transfer into the creditor’s custody or a reason to leave the booking alone. A crew member brings the ship’s register to the terminal. Against a pass, the screen prints a line; its holder is not displayed.
-[STUB] Survey Service personnel authorisation, not revoked, one prior access.
-[STUB] The transfer clerk looks at the screen, then at your crew, and says nothing. The writ clerk turns the booking so the gate officer can read it. Shelter means keeping the passenger aboard while the writ runs out. Handing them over gives the creditor the transfer. Smuggling them past the gate would be visible to the Compact watching it. The gate officer leaves the form unsigned. A crew member waits beside the terminal for the choice.
+The berth lights hum down the long cold bay. It is the thin hour, the dock lamps are on night setting, and the queue at the gate stands three deep. # bg:berths
+The booking is a plain courier run: one passenger, no cargo, out to a relief hab on the lane. The passenger is a transfer clerk with a file case held flat against the chest, who has asked twice already whether the hab keeps a stamp of its own.
+At the berth office, the writ clerk lays a creditor’s collection writ across the booking and smooths it flat.
+
+“Collection writ, against the passage on line two. Custody to the creditor, or cause to let the booking stand.” The clerk looks past your crew to the queue. “Next.” Nobody in the queue moves.
+The gate officer keeps one hand on the closed gate. The Compact is watching this gate. Beyond the gate, a fast unmarked hull crosses the berth, scans it once, and leaves. Nothing on the booking says why it came.
+A crew member sets the ship’s register on the terminal to confirm the carrier. The screen takes it, holds a moment, and prints a line against one of the passes. It does not show whose.
+Survey Service personnel authorisation, not revoked, one prior access.
+The transfer clerk looks at the screen, then at your crew, and says nothing.
+The writ clerk turns the booking so the gate officer can read it. The gate officer leaves the release unsigned and waits on your crew.
 -> slice_k1_passenger__menu
 === slice_k1_passenger__menu ===
-+ [\[STUB\] Shelter them aboard until the writ lapses #hint:\[STUB\] Electronics / Persuade]
++ [Shelter them aboard until the writ lapses #hint:Electronics / Persuade]
     -> roll("Electronics,Persuade", 8, "", -> slice_k1_passenger__a0_clean, -> slice_k1_passenger__a0_cost, -> slice_k1_passenger__a0_fail)
-+ [\[STUB\] Hand them to the writ clerk #hint:\[STUB\] Persuade / Diplomat]
++ [Hand them to the writ clerk #hint:Persuade / Diplomat]
     -> roll("Persuade,Diplomat", 8, "", -> slice_k1_passenger__a1_clean, -> slice_k1_passenger__a1_cost, -> slice_k1_passenger__a1_fail)
-+ [\[STUB\] Smuggle them out past the gate #hint:\[STUB\] Pilot / Tactics; Pursuit +1 on any outcome]
++ [Smuggle them out past the gate #hint:Pilot / Tactics; Pursuit +1 on any outcome]
     -> roll("Pilot,Tactics", 8, "", -> slice_k1_passenger__a2_clean, -> slice_k1_passenger__a2_cost, -> slice_k1_passenger__a2_fail)
 === slice_k1_passenger__a0_clean ===
-[STUB] The crew member finds the booking’s still-valid shelter entry and shows it to the writ clerk. The clerk withdraws the objection against your ship and returns the gate copy without a complaint. Behind the crew member, the transfer clerk steps aboard. The berth office keeps the collection writ, but the gate officer accepts that it cannot interrupt this booking. Your crew leaves without another demand from the Compact.
+A crew member works the terminal for a quiet minute, then turns it toward the writ clerk. The booking was entered and paid before the writ was lodged. The writ clerk reads it twice, stamps the gate copy and slides it back. “Objection against the vessel withdrawn. The writ stays on file.”
+The gate officer’s hand comes off the gate. The transfer clerk goes up the gangway with the file case and asks, at the top, whether the hab will still stamp the file. Down at the desk the writ waits for the day they come back down.
 ~ temp before_strain = res("Strain")
 ~ add("Strain", -1)
-~ note("gain", "[STUB] Scheduled: Strain -1. Applied: " + "Strain " + (res("Strain") - before_strain) + ". The writ clerk withdraws the objection against your crew.")
+~ note("gain", "Scheduled: Strain -1. Applied: " + "Strain " + (res("Strain") - before_strain) + ". The writ clerk withdraws the objection against your crew.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__a0_cost ===
-[STUB] The writ clerk accepts a shelter entry after a crew member agrees to pay for holding the booking. The passenger crosses the gate while the gate officer watches the clerk enter a thousand-credit charge against your ship’s account. The booking stays valid until the writ lapses. The clerk stamps the payment copy before returning it; the shelter is real, but your crew carries the charge for that time.
+The writ clerk will take a shelter entry, but not for nothing. “Holding a booking against a live writ. One thousand, line six.”
+A crew member enters the payment while the gate officer watches the figure post against your ship’s account. The writ clerk stamps the payment copy first and the shelter entry second. The transfer clerk reads both stamps, nods once, and goes aboard. The writ stays on the desk until it lapses, and until then your crew has paid in advance for every hour the passenger spends aboard.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1000)
-~ note("cost", "[STUB] Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Your crew is charged by the writ clerk for holding the booking.")
+~ note("cost", "Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Your crew is charged by the writ clerk for holding the booking.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__a0_fail ===
-[STUB] The terminal will not accept the crew member’s shelter entry. The gate officer adds your ship to the Compact’s complaint and sends the passenger to the registry counter for a fresh booking to the relief hab. The transfer clerk takes that route, carrying the unsigned copy. A berth office runner keeps your crew’s name with the rejected entry; the next conversation will begin with that complaint already on file.
+The terminal refuses the shelter entry and prints the refusal in full. The gate officer reads it and adds your ship to the Compact’s complaint log in a small, square hand.
+“Fresh booking at the registry counter,” the officer tells the transfer clerk. “Relief hab on the lane. They will want the writ number.”
+The transfer clerk takes the unsigned copy and goes, file case under one arm, without looking back at the terminal. Your crew’s name stays with the rejected entry. The next time it is heard at this gate, the complaint will be read first.
 ~ temp before_strain = res("Strain")
 ~ add("Strain", 1)
-~ note("cost", "[STUB] Scheduled: Strain +1. Applied: " + "Strain " + (res("Strain") - before_strain) + ". The gate officer files a complaint against your crew.")
+~ note("cost", "Scheduled: Strain +1. Applied: " + "Strain " + (res("Strain") - before_strain) + ". The gate officer files a complaint against your crew.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__a1_clean ===
-[STUB] A crew member checks the custody copy against the booking before passing it to the writ clerk. The clerk signs for the passenger and pays your crew fifteen hundred credits for completing the transfer. The transfer clerk goes through the gate beside the clerk. The gate officer returns your ship’s cleared copy. It carries a payment, and the creditor now has the passenger rather than your crew.
+A crew member checks the custody copy against the booking, line by line, before it crosses the desk. The writ clerk signs for the passenger and posts fifteen hundred credits to your ship’s account for a clean transfer.
+The transfer clerk reads the custody stamp and finds it correct. “Thank you. It is properly done.” Then they go through the gate with the writ.
+The gate officer hands back your cleared copy. The payment is on it. The passenger is not.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1500)
-~ note("gain", "[STUB] Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The writ clerk pays your crew for the transfer.")
+~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The writ clerk pays your crew for the transfer.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__a1_cost ===
-[STUB] The writ clerk signs for the passenger but disputes the crew member’s handling of the booking. Five hundred credits reach your ship’s account as the transfer clerk follows the clerk past the gate. The gate officer attaches the dispute to your crew’s Compact record. The payment is smaller than the booking promised, and the returned copy bears a complaint that your crew will have to carry onward.
+The writ clerk signs for the passenger, then flags the booking: the handover came late and loosely, and the clerk writes down both. “Five hundred for the transfer, line nine. The rest is held in dispute.”
+The transfer clerk waits for the stamp, gets it, and follows the creditor’s copy past the gate without a word. The gate officer attaches the dispute to your crew’s Compact record and initials it. Your crew keeps five hundred credits and a complaint that travels with the ship. The gangway is empty.
 ~ temp before_credits = res("Credits")
 ~ temp before_strain = res("Strain")
 ~ add("Credits", 500)
 ~ add("Strain", 1)
-~ note("cost", "[STUB] Scheduled: Credits +500, Strain +1. Applied: " + "Credits " + (res("Credits") - before_credits) + "; " + "Strain " + (res("Strain") - before_strain) + ". The writ clerk pays your crew; the gate officer records the dispute.")
+~ note("cost", "Scheduled: Credits +500, Strain +1. Applied: " + "Credits " + (res("Credits") - before_credits) + "; " + "Strain " + (res("Strain") - before_strain) + ". The writ clerk pays your crew; the gate officer records the dispute.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__a1_fail ===
-[STUB] The writ clerk refuses the crew member’s transfer terms and charges your ship five hundred credits for the aborted booking. The passenger is sent to the gate officer’s desk, where the clerk points out the route for a custody review. Your crew receives the cancelled booking rather than the promised payment. The transfer clerk follows the gate officer, with a desk to go to and the writ still in hand.
+The writ clerk reads your crew’s terms and pushes them back across the desk. “Not on the form. Aborted booking, five hundred, line eleven.” Knuckles tap twice on the desk frame, and the charge posts to your ship before the queue has shuffled forward.
+The transfer clerk is sent to the gate officer’s desk for a custody review, the writ still in hand. At the desk they set the file case square on their lap and sit to wait their turn. Your crew holds the cancelled booking and nothing else.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -500)
-~ note("cost", "[STUB] Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The writ clerk bills your crew for the aborted booking.")
+~ note("cost", "Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The writ clerk bills your crew for the aborted booking.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__a2_clean ===
-[STUB] Your pilot takes the passenger out while the gate officer is still comparing the writ with the booking. At the relief hab, the transfer clerk reaches the receiving crew, who credit your ship by name for bringing them through. The berth office is left with an empty gate copy. The escape was visible: the unmarked hull’s scan and the watched departure leave your ship easier to follow.
+Your pilot has the ship off the berth while the gate officer is still holding the writ up against the booking. The transfer clerk rides the whole leg with the file case on their knees and says nothing until the relief hab answers the hail.
+Its receiving crew log the arrival, and log your ship by name for bringing the passenger through. Behind you, the gate shows a departure with no release, and the writ clerk keeps an empty gate copy. The fast hull scanned that berth once. It will know which ship left it.
 ~ temp before_renown = res("Renown")
 ~ temp before_pursuit = res("Pursuit")
 ~ add("Renown", 1)
 ~ add("Pursuit", 1)
-~ note("cost", "[STUB] Scheduled: Renown +1, Pursuit +1. Applied: " + "Renown " + (res("Renown") - before_renown) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". The receiving crew credit your ship; the watched escape exposes it.")
+~ note("cost", "Scheduled: Renown +1, Pursuit +1. Applied: " + "Renown " + (res("Renown") - before_renown) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". The receiving crew credit your ship; the watched escape exposes it.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__a2_cost ===
-[STUB] The pilot gets the passenger past the gate, but the receiving crew at the relief hab charge your ship five hundred credits to accept the late arrival. The transfer clerk crosses into their care with the booking still unsigned. Behind your ship, the gate officer logs the departure against the writ. The passenger is out, and your crew carries both the charge and the visible trail left by that departure.
+The pilot clears the gate on a hard, visible burn, and the relief hab is not ready for an arrival nobody booked. Its receiving crew charge five hundred credits to open a pad early. The transfer clerk goes into their care with the booking still unsigned, apologising for the hour.
+Behind your ship, the gate officer logs the departure against the writ, to the minute. The passenger is out. Your crew has paid for the pad, and the trail runs straight back to the berth.
 ~ temp before_credits = res("Credits")
 ~ temp before_pursuit = res("Pursuit")
 ~ add("Credits", -500)
 ~ add("Pursuit", 1)
-~ note("cost", "[STUB] Scheduled: Credits -500, Pursuit +1. Applied: " + "Credits " + (res("Credits") - before_credits) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". Your crew is charged by the receiving crew; the gate officer logs the escape.")
+~ note("cost", "Scheduled: Credits -500, Pursuit +1. Applied: " + "Credits " + (res("Credits") - before_credits) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". Your crew is charged by the receiving crew; the gate officer logs the escape.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__a2_fail ===
-[STUB] The gate officer closes the departure before the pilot can clear it and files a Compact complaint against your crew. A crew member directs the passenger to the registry counter for the relief hab’s next booking. The transfer clerk takes the rejected copy there. Your ship has made its intention visible without carrying the passenger out; the gate log gives the watching hull a trail to follow.
+The gate officer closes the departure before your pilot can clear it, then files a Compact complaint and reads each line aloud as it goes in. The ship sits at the gate with its intention on the record.
+A crew member walks the transfer clerk to the registry counter for the relief hab’s next booking. The transfer clerk takes the rejected copy and joins the queue there. The gate log now holds your ship’s name beside a departure that never happened, for anyone watching the gate to read.
 ~ temp before_strain = res("Strain")
 ~ temp before_pursuit = res("Pursuit")
 ~ add("Strain", 1)
 ~ add("Pursuit", 1)
-~ note("cost", "[STUB] Scheduled: Strain +1, Pursuit +1. Applied: " + "Strain " + (res("Strain") - before_strain) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". The gate officer records the complaint against your crew and exposed departure.")
+~ note("cost", "Scheduled: Strain +1, Pursuit +1. Applied: " + "Strain " + (res("Strain") - before_strain) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". The gate officer records the complaint against your crew and exposed departure.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__after ===
-[STUB] The berth office closes its copy of the courier booking. The gate lights keep their night setting. Your crew carries the returned paperwork onward, with the next departure still waiting to be arranged. # summary
+The berth office closes its copy of the booking. A berth hand crossing the bay steps on the loose third plate, and it knocks. At the terminal the screen has gone back to the queue; the line printed against the pass sits in the log with everything else. # summary
 -> scene_end
