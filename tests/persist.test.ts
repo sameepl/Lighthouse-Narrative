@@ -184,6 +184,50 @@ describe('versioned browser persistence', () => {
     warning.mockRestore();
   });
 
+  it.each(['completed', 'leads'] as const)('rejects an encounter id in keystone %s', field => {
+    const broken = new GameSession({ inkJson, data }).save();
+    broken.run[field] = ['written_clause'];
+    expect(() => new GameSession({ inkJson, data, saved: broken })).toThrow('Invalid version 4 save');
+  });
+
+  it('rebuilds stale cached entries before playing them', () => {
+    const session = new GameSession({ inkJson, data });
+    session.pickOffer('written_clause');
+    const saved = JSON.parse(JSON.stringify(session.save())) as SaveData;
+    delete saved.contentStamp;
+    for (const entry of [saved.run.active!.entry, saved.run.offers[0]!.entry, saved.run.encounterBoard![0]!]) {
+      entry.knot = 'old_knot';
+      entry.title = 'Old title';
+    }
+    const restored = new GameSession({ inkJson, data, saved });
+    expect(restored.save()).toEqual(session.save());
+    restored.act('confirm');
+    for (const text of ['Decline for now', 'Continue']) {
+      const choice = restored.store.getState().choices.find(choice => choice.text === text)!;
+      restored.act(choice.id);
+    }
+    expect(restored.store.getState().phase).toBe('hub');
+    expect(restored.store.getState().offers).toEqual([]);
+  });
+
+  it('detects changed compiled Ink and discards mismatched browser saves', () => {
+    const old = new GameSession({ inkJson: inkJson + ' ', data }).save();
+    const values = new Map([['lighthouse-narrative-save-v4', JSON.stringify(old)]]);
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => values.get(key) ?? null,
+      removeItem: (key: string) => values.delete(key),
+    });
+    expect(readSavedGame()).toBeNull();
+    expect(values.size).toBe(1);
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      expect(startGame().save().contentStamp).not.toBe(old.contentStamp);
+      expect(values.size).toBe(0);
+    } finally {
+      warning.mockRestore();
+    }
+  });
+
   it('discards legacy and malformed saves, then stores and restores version 4', () => {
     const values = new Map<string, string>([
       ['lighthouse-narrative-save-v1', '{"v":1}'],

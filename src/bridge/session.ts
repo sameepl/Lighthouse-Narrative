@@ -7,7 +7,7 @@ import { changeTrust } from '../engine/cycle';
 import { assistedSetup } from './roll';
 import { createSeededRng } from '../engine/rng';
 import { RunController, type RunOptions } from './run';
-import { migrateSave, validateSave } from './save';
+import { migrateSave, saveContentStamp } from './save';
 import { runChoices } from './run-choices';
 import { preparationProjection } from './view';
 import type { Assignments, EvidencePiece } from './types';
@@ -37,6 +37,7 @@ export interface SessionOptions extends RunOptions {
 
 export class GameSession {
   readonly store: StoreApi<GameView>;
+  private readonly contentStamp: string;
   private story!: Story;
   private game!: GameState;
   private run!: RunController;
@@ -55,6 +56,7 @@ export class GameSession {
   private timingStarted = false;
 
   constructor(private opts: SessionOptions) {
+    this.contentStamp = saveContentStamp(opts.inkJson, opts.data);
     this.store = createStore<GameView>(() => ({}) as GameView);
     this.init(opts.saved ?? null);
   }
@@ -69,10 +71,10 @@ export class GameSession {
     const { data, inkJson } = this.opts;
     this.errors = [];
     let slice = this.run?.slice ?? this.opts.slice;
-    if (saved) {
-      validateSave(saved, data);
+    const restored = saved && migrateSave(saved, data, this.contentStamp);
+    if (restored) {
       const { length, sliceLength } = data.rules.cycle.pursuit;
-      const stored = saved.run?.cycle?.pursuit?.length;
+      const stored = restored.run.cycle.pursuit.length;
       if (length === sliceLength || (stored !== length && stored !== sliceLength))
         throw new Error('Saved clock length does not identify a supported run mode');
       slice = stored === sliceLength;
@@ -90,8 +92,8 @@ export class GameSession {
     this.showOdds = false;
     this.request = this.setup = this.pending = this.snapshot = null;
     this.bg = 'hall';
-    if (saved) {
-      this.restore(saved);
+    if (restored) {
+      this.restore(restored);
     } else {
       this.rewards();
       this.run.refresh(this.game, this.flags());
@@ -108,6 +110,7 @@ export class GameSession {
         ? this.snapshot
         : {
             v: 4,
+            contentStamp: this.contentStamp,
             ink: this.story.state.toJson(),
             res: this.game.res,
             ledger: this.game.ledger,
@@ -118,8 +121,7 @@ export class GameSession {
     );
   }
 
-  private restore(saved: SaveData | LegacySaveData): void {
-    const s = migrateSave(saved, this.opts.data);
+  private restore(s: SaveData): void {
     this.story.state.LoadJson(s.ink);
     this.game = { res: s.res, ledger: s.ledger };
     delete this.game.res.Pursuit;
@@ -157,53 +159,73 @@ export class GameSession {
     this.publish();
   }
   confirm(): void {
-    this.run.require('prepare');
-    const before = this.save();
-    try {
-      this.run.confirm(this.game);
-      this.trace('scene-started');
-      this.story.ChoosePathString(this.run.state.active!.entry.knot);
+    this.transact(() => this.confirmScene());
+  }
+
+  private confirmScene(): void {
+    this.run.confirm(this.game);
+    this.trace('scene-started');
+    this.story.ChoosePathString(this.run.state.active!.entry.knot);
+    this.phase = 'story';
+    this.snapshot = null;
+    this.advance();
+    this.publish();
+  }
+
+  endCycle(): void {
+    this.transact(() => this.settleCycle());
+  }
+
+  private settleCycle(): void {
+    this.trace('cycle-end', null);
+    const result = this.run.end(this.game, this.flags());
+    this.game = result.game;
+    const note: LedgerNote = {
+      kind: 'cost',
+      t: '',
+      command: { code: 'upkeepSettlement', settlement: result.projection },
+    };
+    this.game.ledger.push(note);
+    this.push({ type: 'note', ...note });
+    if (this.run.state.ending === 'foreclosure') {
+      this.trace('scene-started', 'foreclosure');
+      this.story.ChoosePathString('foreclosure');
       this.phase = 'story';
       this.snapshot = null;
       this.advance();
-      this.publish();
-    } catch (error) {
-      this.timings = [];
-      this.restore(before);
-      this.errors = [];
-      this.publish();
-      throw error;
-    }
+    } else this.rewards();
+    this.publish();
   }
-  endCycle(): void {
-    this.run.require('hub');
-    const before = this.save();
-    const showOdds = this.showOdds;
+
+  /** Capture live state, including an in-flight roll that save() may intentionally hide. */
+  private transact(action: () => void): void {
+    const { story, run } = this;
+    const ink = story.state.toJson();
+    const runState = structuredClone(run.state);
+    const before = structuredClone({
+      game: this.game,
+      events: this.events,
+      errors: this.errors,
+      timings: this.timings,
+      nextId: this.nextId,
+      phase: this.phase,
+      request: this.request,
+      setup: this.setup,
+      pending: this.pending,
+      checkIndex: this.checkIndex,
+      showOdds: this.showOdds,
+      bg: this.bg,
+      snapshot: this.snapshot,
+      timingStarted: this.timingStarted,
+    });
+    const view = this.store.getState();
     try {
-      this.trace('cycle-end', null);
-      const result = this.run.end(this.game, this.flags());
-      this.game = result.game;
-      const note: LedgerNote = {
-        kind: 'cost',
-        t: '',
-        command: { code: 'upkeepSettlement', settlement: result.projection },
-      };
-      this.game.ledger.push(note);
-      this.push({ type: 'note', ...note });
-      if (this.run.state.ending === 'foreclosure') {
-        this.trace('scene-started', 'foreclosure');
-        this.story.ChoosePathString('foreclosure');
-        this.phase = 'story';
-        this.snapshot = null;
-        this.advance();
-      } else this.rewards();
-      this.publish();
+      action();
     } catch (error) {
-      this.timings = [];
-      this.restore(before);
-      this.showOdds = showOdds;
-      this.errors = [];
-      this.publish();
+      story.state.LoadJson(ink);
+      run.state = runState;
+      Object.assign(this, before, { run, story });
+      if (this.store.getState() !== view) this.store.setState(view, true);
       throw error;
     }
   }
@@ -220,27 +242,24 @@ export class GameSession {
   /** id is a story choice index (number) or 'try' | 'odds' | 'back' | 'edge' | 'accept'. */
   act(id: number | string): void {
     if (!this.choices().some(choice => choice.id === id)) throw new Error(`Action unavailable: ${id}`);
-    this.trace(
-      'choice',
-      typeof id === 'string' && id.startsWith('offer:')
-        ? id.slice(6)
-        : (this.run.state.active?.entry.id ?? this.run.state.ending),
-    );
-    try {
+    this.transact(() => {
+      this.trace(
+        'choice',
+        typeof id === 'string' && id.startsWith('offer:')
+          ? id.slice(6)
+          : (this.run.state.active?.entry.id ?? this.run.state.ending),
+      );
       this.actAvailable(id);
-    } catch (error) {
-      this.timings = [];
-      throw error;
-    }
+    });
   }
 
   private actAvailable(id: number | string): void {
     if (id === 'restart') return this.restart();
     if (typeof id === 'string' && id.startsWith('offer:')) return this.pickOffer(id.slice(6));
     if (id === 'restart') return this.restart();
-    if (id === 'confirm') return this.confirm();
+    if (id === 'confirm') return this.confirmScene();
     if (id === 'cancel') return this.cancelPrepare();
-    if (id === 'endCycle') return this.endCycle();
+    if (id === 'endCycle') return this.settleCycle();
     if (typeof id === 'string' && id.startsWith('ship:'))
       return this.assign({ ...this.run.state.assignments, shipId: id.slice(5) });
     if (typeof id === 'string' && id.startsWith('crew:')) {
@@ -274,7 +293,7 @@ export class GameSession {
   private back(): void {
     const s = this.snapshot;
     if (!s) return;
-    this.restore(s);
+    this.restore(structuredClone(s));
   }
 
   private dice: Rng = () => {
