@@ -27,20 +27,25 @@ export function Prepare({ active, preparation, choices, onAct }: Props) {
         {ships.map(ship => {
           const action = choices.find(c => c.command?.code === 'ship' && c.command.shipId === ship.shipId);
           return (
-            <button
-              type="button"
-              key={ship.shipId}
-              aria-pressed={ship.selected}
-              disabled={!action}
-              onClick={() => action && onAct(action.id)}
-            >
-              <strong>
-                {ship.name}
-                {ship.selected && ` · ${labels.selected}`}
-              </strong>
-              <span>{ship.tags.join(', ')}</span>
-              <span>{labels.upkeep(ship.upkeep)}</span>
-            </button>
+            <div className="prepare-option" key={ship.shipId}>
+              <button
+                type="button"
+                aria-pressed={ship.selected}
+                disabled={!action}
+                onClick={() => action && onAct(action.id)}
+              >
+                <strong>
+                  {ship.name}
+                  {ship.selected && ` · ${labels.selected}`}
+                </strong>
+                <span>{ship.tags.join(', ')}</span>
+                <span>{labels.upkeep(ship.upkeep)}</span>
+              </button>
+              <details>
+                <summary>{labels.profile(ship.name)}</summary>
+                <p>{ship.role}</p>
+              </details>
+            </div>
           );
         })}
       </div>
@@ -50,20 +55,25 @@ export function Prepare({ active, preparation, choices, onAct }: Props) {
           const action = choices.find(c => c.command?.code === 'crew' && c.command.crewId === member.crewId);
           const available = !!action && member.assignable && !member.busy;
           return (
-            <button
-              type="button"
-              key={member.crewId}
-              aria-pressed={member.assigned}
-              disabled={!available}
-              onClick={() => available && onAct(action!.id)}
-            >
-              <strong>{member.name}</strong>
-              <span>
-                {labels.assist(member.assist.skill, member.assist.n)} · {labels.trust(member.trust)}
-              </span>
-              <span>{labels.trait(member.trait)}</span>
-              <span>{crewStatus(member, !!action)}</span>
-            </button>
+            <div className="prepare-option" key={member.crewId}>
+              <button
+                type="button"
+                aria-pressed={member.assigned}
+                disabled={!available}
+                onClick={() => available && onAct(action!.id)}
+              >
+                <strong>{member.name}</strong>
+                <span>
+                  {labels.assist(member.assist.skill, member.assist.n)} · {labels.trust(member.trust)}
+                </span>
+                <span>{crewStatus(member, !!action)}</span>
+              </button>
+              <details>
+                <summary>{labels.profile(member.name)}</summary>
+                <p>{member.role}</p>
+                <p>{labels.trait(member.trait)}</p>
+              </details>
+            </div>
           );
         })}
       </div>

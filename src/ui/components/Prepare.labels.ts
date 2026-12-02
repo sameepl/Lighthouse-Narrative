@@ -11,6 +11,7 @@ export const prepareLabels = {
   assist: (skill: string, n: number) => `${n >= 0 ? '+' : ''}${n} ${skill} assist`,
   trust: (trust: number) => `Trust ${trust}`,
   trait: (trait: string) => `Trait: ${trait.replaceAll('_', ' ')}`,
+  profile: (name: string) => `About ${name}`,
   selected: 'Selected',
   available: 'Available',
   assigned: 'Assigned; busy after confirmation this cycle',

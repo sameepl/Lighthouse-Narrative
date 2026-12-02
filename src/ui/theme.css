@@ -428,6 +428,32 @@ main.feed-empty {
   display: grid;
   gap: 8px;
 }
+.prepare-option {
+  display: grid;
+  gap: 2px;
+}
+.briefing {
+  margin: 0 18px 8px;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+.briefing p,
+.prepare-option details p {
+  margin: 0 12px 8px;
+}
+.briefing summary,
+.prepare-option summary {
+  min-height: 44px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.briefing summary:focus-visible,
+.prepare-option summary:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
 .prepare-options button {
   min-height: 44px;
   min-width: 0;
