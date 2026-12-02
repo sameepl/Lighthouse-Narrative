@@ -2,7 +2,7 @@ VAR k3_published = false
 === slice_k3_lane_scene ===
 The survey tender holds station short of Fenrir Gap and sends its chart across. It runs as far as the calibration buoy and stops. Past the buoy, the tender’s log holds only interference surges, each stamped to the minute. A hiss sits on every band, comms and scan alike. # bg:dark_lane
 “Passive in, passive out,” the tender’s lead says over the channel. “You run my bearing to the buoy. Past it the grid is blank, and blank is what you’re contracted for.”
-Past the buoy the instruments stop agreeing and the readouts flicker, so your navigator logs every fix twice. One file on the buoy agrees with nothing at all: a sealed folder the tender has no record of filing. It opens on the display. Its header reads:
+Your navigator logs every fix twice: the instruments stop agreeing and the readouts flicker. One file on the buoy agrees with nothing at all: a sealed folder the tender has no record of filing. It opens on the display. Its header reads:
 Segment ______ (no chart)
 Second removal. Signed: H.M.
 “That isn’t ours,” the lead says. “We don’t print what we haven’t charted.”
@@ -10,7 +10,7 @@ Behind the folder, filed on its own, sits a scrap of crew note. No name under it
 <i>Bearing heard. Could be wrong.</i> A hand.
 “I want the position,” the lead says. “File a chart note with the registry desk and any crew can run this grid after you, your ship’s name on the filing and mine under it.
 
-Or seal the survey and keep the copy aboard. Or take the folder out on my return bearing, and I log the grid unfinished. I’m on shift hours.”
+“Or seal the survey and keep the copy aboard. Or take the folder out on my return bearing, and I log the grid unfinished. I’m on shift hours.”
 -> slice_k3_lane__menu
 === slice_k3_lane__menu ===
 + [Chart it and publish to the lane #hint:Astrogation / Electronics; Pursuit +1 on any outcome]
@@ -107,5 +107,5 @@ The ship comes out late on the second bearing, with the chart unfinished and the
 ~ note("cost", "Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Your crew is charged by the tender for the alternate departure.")
 -> slice_k3_lane__after
 === slice_k3_lane__after ===
-The tender’s lead closes the shift’s account and drops off the channel. The deck plates on the buoy side stay cold. Aboard, the folder and the scrap are filed apart, the designation in one place and the hand’s note in another. # summary
+The tender’s lead closes the shift’s account and drops off the channel. The deck plates on the buoy side run cold. Aboard, the folder and the scrap are filed apart, the designation in one place and the hand’s note in another. # summary
 -> scene_end
