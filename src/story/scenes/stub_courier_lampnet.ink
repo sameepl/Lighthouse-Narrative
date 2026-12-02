@@ -1,70 +1,70 @@
 // @content {"id":"stub_courier_lampnet","location":"docs/canon/locations/corda-reach-lamp-net.md","state_nouns":["case","lane","parts"]}
 === stub_courier_lampnet_scene ===
-[STUB] At the lamp net marker, your ship's captain has a sealed case of lamp parts bound for the keepers' tender. A hull's steady running lights hang a hull-length off. The tender cannot hold its schedule; a missed delivery leaves the lamps hungry and your crew carrying the blame. The watcher matches every shift.
+[STUB] Corda's Reach, the holding point west of the lamp net. The captain on station has given your crew a sealed case of lamp parts for the keepers' tender, and the tender will not hold past its departure count. A hull's steady running lights hang a hull-length off. If the parts miss the tender, the lamps go hungry and the captain's log puts the blame on your crew. Those lights have not moved.
 -> stub_courier_lampnet__menu
 
 === stub_courier_lampnet__menu ===
 + [\[STUB\] Fly the case in on a slow arc #hint:\[STUB\] Pilot / Astrogation]
     -> roll("Pilot,Astrogation", 8, "", -> stub_courier_lampnet__a1_clean, -> stub_courier_lampnet__a1_cost, -> stub_courier_lampnet__a1_fail)
-+ [\[STUB\] Hail the watching hull and ask its business #hint:\[STUB\] Persuade / Diplomat]
++ [\[STUB\] Hail the watching hull for its business #hint:\[STUB\] Persuade / Diplomat]
     -> roll("Persuade,Diplomat", 8, "", -> stub_courier_lampnet__a2_clean, -> stub_courier_lampnet__a2_cost, -> stub_courier_lampnet__a2_fail)
-+ [\[STUB\] Pass the case by a relay buoy #hint:\[STUB\] Electronics / Mechanic]
++ [\[STUB\] Send the case across by relay buoy #hint:\[STUB\] Electronics / Mechanic]
     -> roll("Electronics,Mechanic", 8, "", -> stub_courier_lampnet__a3_clean, -> stub_courier_lampnet__a3_cost, -> stub_courier_lampnet__a3_fail)
 
 === stub_courier_lampnet__a1_clean ===
-[STUB] The keepers' tender catches the case at the end of the long curve, with its departure count still running. Its captain checks the parts and transfers fifteen hundred credits to your crew. A payment receipt flashes aboard. Behind it, a grey chart still fails to show where anything is.
+[STUB] Five grey lanes hang in the air of the flight deck, and your ship rides the outermost in a long, unhurried curve. The tender's catcher closes on the case with its departure count still running. Fifteen hundred credits come across from the tender. Its keeper breaks the seal and counts the parts. Then the keeper writes the delivery into the lamp log and countersigns the line.
 ~ add("Credits", 1500)
-~ note("gain", "[STUB] Credits +1,500")
+~ note("gain", "[STUB] Credits +1,500. The keepers' tender pays your crew for parts delivered on schedule.")
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a1_cost ===
-[STUB] Fuel burns through the long curve while the watching vessel keeps the same distance from your ship. The tender takes the lamp parts before its departure count expires. Its captain sends back the empty carrying sling. Five hundred credits leave your crew's account for the extra fuel, and the supplier's invoice shows the debit.
+[STUB] The slow curve drinks fuel the whole way round, and the stranger matches it length for length. The hand-off still comes before the count runs out. The parts go across. The fuel does not come back. Five hundred credits buy a line from the captain on station, and until it couples your ship sits light in the tanks and slow to answer.
 ~ add("Credits", -500)
-~ note("cost", "[STUB] Credits -500")
+~ note("cost", "[STUB] Credits -500. The captain on station sells your crew fuel to replace what the slow arc burned.")
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a1_fail ===
-[STUB] The watching hull cuts across the curve, forcing the tender to depart before it can receive the parts. A thousand credits pass from your crew to its captain for the missed schedule. The departure board advances. A recovery instruction names the lamp net marker, where the tender will collect the case on its return pass.
+[STUB] Halfway round, the watching hull slides across the curve and sits there. There is no room left to finish it. The tender cannot wait, and it pulls away east with its catcher empty and the case still sealed in your hold. Its keeper bills your crew a thousand credits for the lost schedule. A short message follows: the tender will take the case at the lamp net marker on its return pass.
 ~ add("Credits", -1000)
-~ note("cost", "[STUB] Credits -1,000")
+~ note("cost", "[STUB] Credits -1,000. Your crew pays the keepers' tender for the schedule it missed.")
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a2_clean ===
-[STUB] The watching captain keeps the channel short, identifies the vessel's business as observation, and gives the tender room to receive the case. The parts arrive before departure. Afterwards, the captain broadcasts to other crews that yours kept its nerve under scrutiny. Your ship's name travels with that account.
+[STUB] The hull keeps the channel short. It gives no name, says only that it is logging traffic, and backs off two lengths. Through the gap, the tender takes the case without a word. Afterwards the captain opens the common channel and tells every crew on the net that your ship held its nerve with a stranger at its shoulder. Two hulls answer with your ship's name.
 ~ add("Renown", 1)
-~ note("gain", "[STUB] Renown +1")
+~ note("gain", "[STUB] Renown +1. The captain on station tells other crews yours kept its nerve under a watching hull.")
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a2_cost ===
-[STUB] An answer comes back with a thousand-credit charge attached: the vessel is watching traffic through the net. Payment from your crew reaches the captain, and the recorded reply arrives with the debit acknowledged. The channel closes promptly. Beyond the hull, the tender receives the lamp parts before its scheduled departure.
+[STUB] An answer does come, with a price fixed to it. The hull wants a thousand credits before it says anything, and your crew sends them. Its reply is short: it watches the net. It does not move off. Behind it, the tender takes the parts and closes its catcher.
 ~ add("Credits", -1000)
-~ note("cost", "[STUB] Credits -1,000")
+~ note("cost", "[STUB] Credits -1,000. The watching hull charges your crew for its answer.")
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a2_fail ===
-[STUB] A comm voice answers before it is asked, drowning out the tender's receiving instructions with an unsolicited transmission. The transfer is called off. Five hundred credits from your crew reach its captain for the ruined run, and a reset bill arrives. The replacement instructions name the tender's receiving catcher for another delivery attempt on its return pass.
+[STUB] A comm voice answers before it is asked, loud across every channel, and the tender's receiving instructions drown under it. The keeper shuts the catcher. No case crosses a lane where strangers talk first. For the spoiled run, the captain on station charges your crew five hundred credits. The keeper's last message gives new hail words and a meeting point: alongside the tender itself, at the far end of the fifth lane.
 ~ add("Credits", -500)
-~ note("cost", "[STUB] Credits -500")
+~ note("cost", "[STUB] Credits -500. Your crew pays the captain on station for a run the hull's voice spoiled.")
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a3_clean ===
-[STUB] The relay buoy carries the case behind the tender's hull while the observer holds its line on your ship. The receiving captain signs for the parts and pays your crew a thousand credits. A delivery voucher returns. The watcher gets no sight of the transfer, and the tender departs on schedule.
+[STUB] The relay buoy slips out on the far side of your ship and drifts the case in behind the tender. The stranger keeps its bow on your ship the whole time. It never sees the hand-off. The keeper signs for the parts, and the tender pays out one thousand credits. A little later the watcher gives up its station and falls back into the net.
 ~ add("Credits", 1000)
-~ note("gain", "[STUB] Credits +1,000")
+~ note("gain", "[STUB] Credits +1,000. The keepers' tender pays your crew for a delivery the watching hull never saw.")
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a3_cost ===
-[STUB] The buoy releases the parts into the tender's catcher, then strikes the receiving frame hard enough to split its casing. The captain dislikes seeing the same lane logged twice. One entry now records wreckage. A replacement buoy costs your crew fifteen hundred credits while the lamp shipment leaves aboard the tender.
+[STUB] The buoy drops the parts into the tender's catcher, swings on, strikes the catcher's frame and splits open. Its casing tumbles away in pieces. The tender leaves with the lamp shipment. That buoy belonged to the captain on station, who bills your crew fifteen hundred credits for a new one. What the captain minds more is logging the lane a second time, now with wreckage where the last pass said quiet.
 ~ add("Credits", -1500)
-~ note("cost", "[STUB] Credits -1,500")
+~ note("cost", "[STUB] Credits -1,500. Your crew pays the captain on station for the buoy the hand-off broke.")
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a3_fail ===
-[STUB] The relay buoy loses power with the case still attached, leaving both drifting beyond the receiving catcher. Delivery is called off. Recovery costs your crew five hundred credits, and the salvage hook brings the load back intact. The tender's captain offers a direct transfer alongside its hull on the return pass.
+[STUB] Midway over, the buoy goes dead with the case still clamped to it. On the plot, which never tells your crew where anything is, both of them simply vanish. Finding them takes the captain's crew an hour with a hook, and costs yours five hundred credits. The case comes back sealed. The captain puts your ship first in the queue for the next lane the log calls quiet.
 ~ add("Credits", -500)
-~ note("cost", "[STUB] Credits -500")
+~ note("cost", "[STUB] Credits -500. Your crew pays the captain on station for recovering the case.")
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__after ===
-[STUB] Your ship is at the lamp net marker. The ledger card follows. # summary
+[STUB] Your ship holds at the lamp net marker, east of Corda's Reach. The ledger card follows. # summary
 -> scene_end
