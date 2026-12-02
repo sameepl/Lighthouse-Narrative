@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GameSession } from '../src/bridge/session';
 import type { SaveData } from '../src/bridge/types';
@@ -9,6 +10,11 @@ function roles() {
   if (data.season.status !== 'configured') throw Error('Slice not activated');
   return data.season.slice;
 }
+/** Stub text while a keystone is a placeholder; final prose carries no [STUB] marker. */
+function isStub(id: string) {
+  return data.keystones.find(k => k.id === id)!.placeholder !== false;
+}
+const stubMark = (id: string) => (isStub(id) ? '[STUB] ' : '');
 function runner(saved?: SaveData) {
   let dice: Dice = [6, 6];
   const s = new GameSession({ data, inkJson, saved, slice: true, rng: () => dice });
@@ -178,7 +184,10 @@ describe.skipIf(data.season.status === 'unconfigured')('activated slice content'
               expect(view.res[name]! - start.res[name]!, `${key.id}:${path}:${name}`).toBe(delta[name]);
             expect(view.cycle.pursuit.value - start.run.cycle.pursuit.value).toBe(delta.Pursuit);
             expect(view.events.filter(e => e.type === 'roll')).toHaveLength(key.id === roles().middleIds[0] ? 2 : 1);
-            for (const event of view.events) if (event.type === 'para') expect(event.html).toMatch(/^\[STUB\]/);
+            for (const event of view.events)
+              if (event.type === 'para')
+                if (isStub(key.id)) expect(event.html).toMatch(/^\[STUB\]/);
+                else expect(event.html).not.toContain('[STUB]');
             if (key.id === roles().middleIds[0]) {
               expect(Boolean(flags.k2_records_saved)).toBe(
                 (path[2] === 1 && path[3] !== 'fail') || (path[2] === 2 && path[3] === 'clean'),
@@ -265,7 +274,7 @@ describe.skipIf(data.season.status === 'unconfigured')('activated slice content'
             [-1000, -500],
           ][stance]![grade === 'cost' ? 0 : 1]!;
           expect(r.s.store.getState().ledger.at(-1)!.t.split('. ').slice(0, 2)).toEqual([
-            `[STUB] Scheduled: Credits ${nominal.toLocaleString('en-US')}`,
+            `${stubMark(roles().finaleId)}Scheduled: Credits ${nominal.toLocaleString('en-US')}`,
             `Applied: Credits ${-credits}`,
           ]);
         }
@@ -277,9 +286,17 @@ describe.skipIf(data.season.status === 'unconfigured')('activated slice content'
       complete(r, [approach]);
       expect(r.s.store.getState().ledger.at(-1)!.t.split('. ').slice(0, 2)).toEqual(
         approach === 0
-          ? ['[STUB] Scheduled: Strain -1', 'Applied: Strain 0']
-          : ['[STUB] Scheduled: Renown +1, Pursuit +1', 'Applied: Renown 0; Pursuit 1'],
+          ? [`${stubMark(roles().firstId)}Scheduled: Strain -1`, 'Applied: Strain 0']
+          : [`${stubMark(roles().firstId)}Scheduled: Renown +1, Pursuit +1`, 'Applied: Renown 0; Pursuit 1'],
       );
+    }
+  });
+
+  it('keeps each keystone placeholder flag in step with its scene text', () => {
+    for (const key of data.keystones) {
+      const source = readFileSync(new URL(`../src/story/scenes/${key.id}.ink`, import.meta.url), 'utf8');
+      expect(source.includes('[STUB]'), `${key.id}: [STUB] text must match placeholder`).toBe(isStub(key.id));
+      if (!isStub(key.id)) expect(key.title, key.id).not.toContain('[STUB]');
     }
   });
 });
