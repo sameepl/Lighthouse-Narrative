@@ -215,16 +215,12 @@ function run(seed: number, slice: boolean) {
         s.act(choice);
         coverage.add('back');
       }
-      const diceBefore = dice.getState();
       trail.push('try');
       s.act('try');
       if (view().choices.some(c => c.id === 'accept')) {
-        deepStrictEqual(s.save(), prechoice);
         if (policy.next() < 0.15) {
           const rolled = view();
-          dice = createSeededRng(diceBefore);
-          replay('rolled');
-          s.act('try');
+          reload('rolled');
           deepStrictEqual(view(), rolled);
         }
         const action = policy.next() < 0.5 ? 'edge' : 'accept';

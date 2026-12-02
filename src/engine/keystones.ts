@@ -106,8 +106,8 @@ export function scheduleKeystones(input: KeystoneInput): KeystoneSchedule {
       keystone: entry,
       forced: due,
       weak:
-        entry.id === roles.finaleId && input.pursuitFull === 'hardenFinale'
-          ? cycle.pursuit.value === cycle.pursuit.length
+        input.pursuitFull === 'hardenFinale'
+          ? entry.id === roles.finaleId && cycle.pursuit.value === cycle.pursuit.length
           : due,
     });
   };

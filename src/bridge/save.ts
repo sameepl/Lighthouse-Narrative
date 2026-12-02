@@ -140,10 +140,20 @@ export function migrateSave(save: SaveData | LegacySaveData, data: GameData): Sa
             cycle: { ...copy.run.cycle, arrears: 0, upkeepShortfall: 0, failed: false },
           },
         };
+  const hardenedSlice =
+    current.run.cycle.pursuit.length === data.rules.cycle.pursuit.sliceLength &&
+    data.season.status === 'configured' &&
+    data.season.pursuitFull === 'hardenFinale'
+      ? data.season.slice
+      : null;
   const canonical = (offer: Offer): Offer =>
     offer.kind === 'encounter'
       ? { ...offer, entry: data.encounters.find(entry => entry.id === offer.entry.id)! }
-      : { ...offer, entry: data.keystones.find(entry => entry.id === offer.entry.id)! };
+      : {
+          ...offer,
+          entry: data.keystones.find(entry => entry.id === offer.entry.id)!,
+          weak: hardenedSlice && offer.entry.id !== hardenedSlice.finaleId ? false : offer.weak,
+        };
   const { run } = current;
   run.offers = run.offers.map(canonical);
   run.active = run.active && canonical(run.active);

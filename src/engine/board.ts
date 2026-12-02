@@ -92,11 +92,25 @@ export function buildBoard(input: BoardInput, rng: Pick<SeededRng, 'next'>): Boa
     ...chosen.filter(entry => entry.layer === 'crisis'),
     ...chosen.filter(entry => entry.layer === 'commercial'),
   ];
+  return boardResult(offers, input);
+}
+
+/** Keep the original draw order while reapplying eligibility and diagnostics. */
+export function refreshBoard(input: BoardInput): BoardResult {
+  return boardResult(
+    input.encounters.filter(entry => eligible(entry, input)),
+    input,
+  );
+}
+
+function boardResult(offers: Encounter[], input: BoardInput): BoardResult {
+  const commercial = offers.filter(entry => entry.layer === 'commercial');
+  const credits = input.resources.Credits ?? 0;
   const unmetGuarantees: string[] = [];
   if (!offers.some(entry => entry.layer === 'crisis')) unmetGuarantees.push('crisis');
-  if (commercial().length < 2) unmetGuarantees.push('commercial');
-  if (!commercial().some(entry => entry.cost <= credits)) unmetGuarantees.push('affordable');
-  if (!commercial().some(entry => entry.cost > credits)) unmetGuarantees.push('stretch');
+  if (commercial.length < 2) unmetGuarantees.push('commercial');
+  if (!commercial.some(entry => entry.cost <= credits)) unmetGuarantees.push('affordable');
+  if (!commercial.some(entry => entry.cost > credits)) unmetGuarantees.push('stretch');
   if (input.dueLead && !offers.some(entry => entry.lead === input.dueLead)) unmetGuarantees.push('dueLead');
   return { offers, status: offers.length ? 'ready' : 'no-eligible-offers', unmetGuarantees };
 }

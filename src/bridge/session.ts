@@ -24,7 +24,7 @@ const GRADE_VALUE: Record<Grade, number> = { clean: 2, cost: 1, fail: 0 };
 const NOTE_KINDS: NoteKind[] = ['gain', 'cost', 'watch'];
 const isSpeech = (html: string) => /^(<[^>]+>)*[“"]/.test(html);
 
-type Phase = 'story' | 'staged' | 'rolled' | 'ended';
+type Phase = 'story' | 'staged' | 'rolled';
 type Draft = GameEvent extends infer E ? (E extends GameEvent ? Omit<E, 'id'> : never) : never;
 
 export interface SessionOptions extends RunOptions {
@@ -105,14 +105,15 @@ export class GameSession {
     this.publish();
   }
 
-  /** A staged or unresolved roll saves the full state before its choice. */
+  /** An unrolled approach rewinds on reload when a preceding choice exists. */
   save(): SaveData {
     return structuredClone(
-      this.snapshot && (this.phase === 'staged' || this.phase === 'rolled')
+      this.snapshot && this.phase === 'staged'
         ? this.snapshot
         : {
             v: 4,
             contentStamp: this.contentStamp,
+            ...(this.phase === 'rolled' ? { pendingRollId: this.nextId - 1 } : {}),
             ink: this.story.state.toJson(),
             res: this.game.res,
             ledger: this.game.ledger,
@@ -136,6 +137,38 @@ export class GameSession {
     this.showOdds = false;
     this.phase = 'story';
     if (this.run.state.phase === 'scene') this.refreshChoices();
+    if (s.pendingRollId !== undefined) this.restorePendingRoll(s.pendingRollId);
+  }
+
+  private restorePendingRoll(id: number): void {
+    const last = this.events.at(-1);
+    if (
+      this.run.state.phase !== 'scene' ||
+      this.phase !== 'staged' ||
+      !this.setup ||
+      !last ||
+      last.type !== 'roll' ||
+      !Number.isSafeInteger(id) ||
+      id < 1 ||
+      last.id !== id ||
+      !Array.isArray(last.dice) ||
+      last.dice.length !== 2 ||
+      !last.dice.every(die => Number.isInteger(die) && die >= 1 && die <= 6) ||
+      (this.game.res.Edge ?? 0) <= 0
+    )
+      throw new Error('Invalid pending roll');
+    const pending = makeRoll(this.setup, this.opts.data.rules, () => last.dice);
+    if (
+      pending.grade === 'clean' ||
+      pending.grade !== last.grade ||
+      pending.total !== last.total ||
+      pending.mod !== last.mod ||
+      pending.label !== last.label ||
+      last.edge !== undefined
+    )
+      throw new Error('Invalid pending roll');
+    this.pending = pending;
+    this.phase = 'rolled';
   }
 
   private flags(): Record<string, boolean> {
@@ -259,7 +292,6 @@ export class GameSession {
   private actAvailable(id: number | string): void {
     if (id === 'restart') return this.restart();
     if (typeof id === 'string' && id.startsWith('offer:')) return this.pickOffer(id.slice(6));
-    if (id === 'restart') return this.restart();
     if (id === 'confirm') return this.confirmScene();
     if (id === 'cancel') return this.cancelPrepare();
     if (id === 'endCycle') return this.settleCycle();
@@ -452,12 +484,11 @@ export class GameSession {
         if (choice.command?.code === 'endCycle') choice.command.upkeep = this.run.preview(this.game);
       return choices;
     }
-    if (this.phase === 'ended') return [];
     if (this.phase === 'staged') {
       return [
         { id: 'try', kind: 'try', text: '', command: { code: 'try' } },
         { id: 'odds', kind: 'odds', text: '', command: { code: 'odds' } },
-        { id: 'back', kind: 'back', text: '', command: { code: 'back' } },
+        ...(this.snapshot ? [{ id: 'back', kind: 'back', text: '', command: { code: 'back' } } as const] : []),
       ];
     }
     if (this.phase === 'rolled') {

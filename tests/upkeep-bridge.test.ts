@@ -210,7 +210,6 @@ describe('required-ship arrears target', () => {
     s.pickOffer('written_clause');
     s.assign({ shipId: 'errant_pawn', crewIds: [] });
     s.confirm();
-    const before = s.save();
     expect(stage(s).target).toBe(9);
     s.act('try');
     expect(
@@ -219,7 +218,10 @@ describe('required-ship arrears target', () => {
         .events.filter(e => e.type === 'roll')
         .at(-1),
     ).toMatchObject({ grade: 'fail' });
-    expect(s.save()).toEqual(before);
+    const rolled = s.save();
+    expect(rolled.pendingRollId).toBe(s.store.getState().events.at(-1)?.id);
+    expect(rolled.res).toMatchObject({ Credits: 90, Edge: 3 });
+    expect(rolled.run.cycle.arrears).toBe(2);
     s.act('edge');
     expect(calls).toBe(2);
     expect(

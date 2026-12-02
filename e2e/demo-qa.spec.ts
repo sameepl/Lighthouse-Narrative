@@ -72,14 +72,20 @@ test('corrupt current save falls back to v3 and migrates only on Continue', asyn
   expect(await page.evaluate(k => localStorage.getItem(k.replace('v4', 'v3')), key)).toBeNull();
 });
 
-test('known gap #185: an unresolved roll must resume its result, not rewind', async ({ page }) => {
+test('an unresolved roll resumes the same result without rolling again', async ({ page }) => {
   await tutorial(page);
   await page.locator('.dock .choice').first().click();
   await page.getByRole('button', { name: 'Try it', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Accept the result', exact: true })).toBeVisible();
+  const pending = await read(page);
   await resume(page);
-  test.fail(true, 'Known #185: pending roll is not persisted; remove expected failure when fixed.');
-  await expect(page.getByRole('button', { name: 'Accept the result', exact: true })).toBeVisible();
+  const accept = page.getByRole('button', { name: 'Accept the result', exact: true });
+  await expect(accept).toBeVisible();
+  expect(await read(page)).toEqual(pending);
+  await accept.click();
+  await expect(page.getByRole('region', { name: 'Cycle offers' })).toBeVisible();
+  const accepted = await read(page);
+  expect(accepted.events.filter((e: { type: string }) => e.type === 'roll')).toHaveLength(1);
 });
 
 for (const colorScheme of ['dark', 'light'] as const) {

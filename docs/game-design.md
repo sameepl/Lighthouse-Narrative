@@ -88,6 +88,13 @@ Hub: brief, news, upkeep -> board of offers -> Prepare (ship, crew) -> Action 1 
 
 Renown is both reward and risk: it makes money easier and trouble faster. That tension is the design.
 
+### Cycle and evidence wiring in the playable slice
+
+- The bridge exposes Ink's `trust()` for future crew scenes. The current scenes never call it, and Edge starts full. A scene that raises trust to 3 after an Edge spend gives the existing once-per-crew reward room to apply.
+- The cycle engine accepts loud and quiet modifiers. The bridge currently settles each cycle with an empty modifier record. Shipped scenes apply their Pursuit changes directly through Ink. If a future scene defers a modifier until downtime, carry it in the cycle state and apply it once during settlement.
+- Upkeep pays for both catalog ships each cycle. Assigning a ship commits it to the job and leaves both ships on the cycle's upkeep bill.
+- The scheduler lists earned evidence piece IDs. The bridge projects those same completed middle keystones into the player view and uses an Ink flag to select the records variant. Any use of the scheduler's summary in the view should keep the variant linked to Ink.
+
 ### Unpaid upkeep: arrears and the fail state `[OWNER]`
 
 Owner ruling (2026-10-21, issue #29): unpaid upkeep must (a) **raise the difficulty of some rolls**, (b) **burn down resources such as Renown**, and (c) **eventually produce a game fail state**.
