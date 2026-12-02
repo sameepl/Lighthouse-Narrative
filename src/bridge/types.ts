@@ -113,13 +113,13 @@ export interface PreparationView {
   ready: boolean;
   reasons: PreparationReason[];
   shipRequirement: { kind: 'optional' } | { kind: 'required'; tag: string };
-  crew: (Pick<Crew[number], 'name' | 'assist' | 'trait' | 'assignable'> & {
+  crew: (Pick<Crew[number], 'name' | 'role' | 'assist' | 'trait' | 'assignable'> & {
     crewId: string;
     trust: number;
     busy: boolean;
     assigned: boolean;
   })[];
-  ships: (Pick<Ships[number], 'name' | 'tags' | 'upkeep'> & { shipId: string; selected: boolean })[];
+  ships: (Pick<Ships[number], 'name' | 'role' | 'tags' | 'upkeep'> & { shipId: string; selected: boolean })[];
 }
 export type Offer =
   | { kind: 'encounter'; entry: Encounter; forced: boolean; weak: false }

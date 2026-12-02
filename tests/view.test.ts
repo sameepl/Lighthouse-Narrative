@@ -19,6 +19,18 @@ const fixture = () => {
 };
 
 describe('preparation projection', () => {
+  it('projects the catalog role of every crew member and ship in a fresh session', () => {
+    const session = new GameSession({ data: storyData, inkJson, seed: 17 });
+    session.pickOffer('written_clause');
+    const preparation = session.store.getState().preparation!;
+    expect(preparation.crew.map(({ crewId, role }) => ({ id: crewId, role }))).toEqual(
+      storyData.crew.map(({ id, role }) => ({ id, role })),
+    );
+    expect(preparation.ships.map(({ shipId, role }) => ({ id: shipId, role }))).toEqual(
+      storyData.ships.map(({ id, role }) => ({ id, role })),
+    );
+  });
+
   it('keeps Board affordability locks and prepare reasons in parity with confirmation', () => {
     const { data, run, game, project } = fixture();
     game.res.Credits = 0;

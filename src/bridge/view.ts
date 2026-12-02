@@ -78,6 +78,7 @@ export function preparationProjection(run: RunState, data: GameData, resources: 
             crew: data.crew.map(c => ({
               crewId: c.id,
               name: c.name,
+              role: c.role,
               trait: c.trait,
               assignable: c.assignable,
               assist: assistOf(c, run.crewTrust[c.id]!, data.rules),
@@ -88,6 +89,7 @@ export function preparationProjection(run: RunState, data: GameData, resources: 
             ships: data.ships.map(s => ({
               shipId: s.id,
               name: s.name,
+              role: s.role,
               tags: [...s.tags],
               upkeep: s.upkeep,
               selected: run.assignments.shipId === s.id,
