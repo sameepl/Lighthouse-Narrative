@@ -24,13 +24,13 @@
 -> stub_trade_convoy__after
 
 === stub_trade_convoy__a1_fail ===
-[STUB] Beacon carriers hiss across the channel as the rear hauler breaks formation and the remaining hulls scatter. Their delivery run stops. A report reaches the Compact traffic desk, where an officer records the delay against your crew. That officer offers to assemble the four pilots at the third marker for another departure.
+[STUB] Beacon carriers hiss across every channel, and the rear hauler drifts out of formation before anyone hears her call. The other three scatter to look for her. For hours your crew hails a hull that will not answer, sweeping the wreck field until she wanders back into sight. No one goes on. The four pilots agree to regroup at the third marker and start a fresh count there.
 ~ add("Strain", 1)
 ~ note("cost", "[STUB] Strain +1")
 -> stub_trade_convoy__after
 
 === stub_trade_convoy__a2_clean ===
-[STUB] A request for the paid order comes slowly from the lead pilot, who repeats its delivery terms to his companions. Their countdown stops. All four haulers pass the marker and deliver the seals, while their pilots send accounts of your crew's help to every hab they call afterward. Replies arrive asking which ship kept them moving.
+[STUB] “Read it again. Slowly,” the lead pilot says, and the order goes out a second time: air seals, paid in advance, for a hab past the marker. He repeats each line to the string himself. The countdown stops at seven. On the hab pad he passes your crew a flask, warm through its wrapping. By the next run, pilots at three habs know your ship's name and tell it to anyone who asks.
 ~ add("Renown", 1)
 ~ note("gain", "[STUB] Renown +1")
 -> stub_trade_convoy__after
@@ -49,7 +49,7 @@
 -> stub_trade_convoy__after
 
 === stub_trade_convoy__a3_clean ===
-[STUB] Overlapping old voices loop from wreck beacons while each hauler answers with its agreed challenge words. Four matching replies settle their pilots. The convoy continues beyond the marker and delivers the seals; a Compact traffic desk officer notes that your crew held it together and removes an outstanding adverse entry beside your ship.
+[STUB] Overlapping old voices loop from the wreck beacons, and through them each hauler gives its agreed challenge words in turn. Four answers match. From there the string's lead takes the call-and-answer onto his own board. Your crew stands down from the listening watch. The seals pass the marker without another hail.
 ~ add("Strain", -1)
 ~ note("gain", "[STUB] Strain -1")
 -> stub_trade_convoy__after
@@ -61,7 +61,7 @@
 -> stub_trade_convoy__after
 
 === stub_trade_convoy__a3_fail ===
-[STUB] Two pilots give conflicting challenge words, and their lead cuts the shared channel before either will repeat them. The departure breaks down. A Compact traffic desk complaint names your crew, adding another adverse entry beside your ship. From the hab traffic desk comes an offer of a direct confirmation call to rebuild the string's agreed words.
+[STUB] Two pilots give conflicting challenge words, and the lead hauler cuts the shared channel before either will repeat them. When it opens again, three voices blame your ship for the mix-up. They want it out of the line. No hauler moves. The hab traffic desk comes on its private line and reads new words to each pilot, one hull at a time, while your ship waits outside the string.
 ~ add("Strain", 1)
 ~ note("cost", "[STUB] Strain +1")
 -> stub_trade_convoy__after

@@ -18,7 +18,7 @@
 -> stub_salvage_lamp__after
 
 === stub_salvage_lamp__a1_cost ===
-[STUB] A kettle ticks aboard the tender while a crack spreads beneath the net's tightest knot. The lamp comes aboard still lit, with its loop audible and no hand upon it. Recovery is complete. Its keeper sets the split casing before your crew and takes five hundred credits for its repair.
+[STUB] A kettle ticks aboard the tender while a crack runs up the lamp's own housing, right under the net's tightest knot. It comes aboard lit. Its loop is still audible, and no hand touches it. Then the keeper turns the split housing toward your crew and runs a thumb along the seam. She takes five hundred credits from your crew for the tender's repair and ties a tag over the crack.
 ~ add("Credits", -500)
 ~ note("cost", "[STUB] Credits -500")
 -> stub_salvage_lamp__after
@@ -36,7 +36,7 @@
 -> stub_salvage_lamp__after
 
 === stub_salvage_lamp__a2_cost ===
-[STUB] A severed strand curls away, and the basket catches the lamp with its loop still breathing. Its watcher exhales at last. She lays a tally beside the basket and takes five hundred credits from your crew for working too close to a lit kept lamp, then draws the recovered light inside the tender.
+[STUB] A severed strand curls away, and the basket catches the lamp with its loop still breathing. She exhales at last. Then she measures the gap: the cutter passed within a hand of a lit kept lamp, close enough to count as a hand on it under the tender's rule. She enters the breach in the lamp log and charges your crew five hundred credits for it before drawing the lamp inside.
 ~ add("Credits", -500)
 ~ note("cost", "[STUB] Credits -500")
 -> stub_salvage_lamp__after
@@ -60,7 +60,7 @@
 -> stub_salvage_lamp__after
 
 === stub_salvage_lamp__a3_fail ===
-[STUB] Her blade arrives after the attachment snaps tight, throwing the lamp beyond her reach and leaving an empty hook aboard. The young woman lowers her arm. A five-hundred-credit fee passes from your crew to the tender because her hand was late; she offers a second cutting attempt from the tender's arm on the next round.
+[STUB] Her blade arrives after the attachment snaps tight, throwing the lamp beyond her reach and leaving an empty hook aboard. She lowers her arm. A five-hundred-credit fee passes from your crew to the tender because her hand was late; she offers a second cutting attempt from the tender's arm on the next round.
 ~ add("Credits", -500)
 ~ note("cost", "[STUB] Credits -500")
 -> stub_salvage_lamp__after

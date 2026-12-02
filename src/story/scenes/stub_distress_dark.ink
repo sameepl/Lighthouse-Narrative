@@ -30,37 +30,37 @@
 -> stub_distress_dark__after
 
 === stub_distress_dark__a2_clean ===
-[STUB] The slab wakes, fires, and goes quiet when its antenna parts, leaving the false transmission exposed on a sensor display. No shot follows. With the signal cleared before the tender closes, the keepers transfer fifteen hundred credits to your crew for removing the false emitter without drawing gunfire.
+[STUB] Behind the false call sits a slab that wakes, fires its stock reply once more, and goes quiet as your crew cuts the feed. Nothing answers from the dark. The keepers send fifteen hundred credits across for a false emitter cleared without a shot. Then the captain has the dead slab winched onto the tender's deck and lashed down for the keepers' log.
 ~ add("Credits", 1500)
 ~ note("gain", "[STUB] Credits +1,500")
 -> stub_distress_dark__after
 
 === stub_distress_dark__a2_cost ===
-[STUB] An emitter's sub-second burst reaches your ship just before the antenna is cut, burning a black line across its own antenna coupling. The false call stops. With that signal silenced, the captain can close without it drawing the tender onward, while your crew pays one thousand credits to replace the damaged coupling.
+[STUB] Cutters close a breath too late. An emitter's sub-second burst goes out before the antenna parts, and the surge scorches the coupling on your ship's own antenna. The false call stops mid-word all the same. From the tender's stores the captain sells your crew a replacement coupling at one thousand credits, and the tender's watch keeps listening for a second pulse that does not come.
 ~ add("Credits", -1000)
 ~ note("cost", "[STUB] Credits -1,000")
 -> stub_distress_dark__after
 
 === stub_distress_dark__a2_fail ===
-[STUB] The first transmission cuts out, but the second emitter wakes before an operator can confirm silence. Its signal prevents closing. A payment of five hundred credits passes from your crew to the tender for the lamp it starved; the captain offers another route, tracing that new signal while keeping the hull clear.
+[STUB] The first transmitter dies under the cutters. Seconds later the second emitter wakes from somewhere deeper in the dark, repeating the same stock words, and closing on it now would mean closing blind. Five hundred credits go from your crew to the tender for the lamp hours lost. The captain's offer is plain: bring your ship in under the tender's hull and let the keepers' plating take whatever the second one sends.
 ~ add("Credits", -500)
 ~ note("cost", "[STUB] Credits -500")
 -> stub_distress_dark__after
 
 === stub_distress_dark__a3_clean ===
-[STUB] Holding clear gives the sensor team time to separate the repeating transmission from a live request for help. A clear bearing appears. Along that bearing, the captain orders a cautious closing course, then pays your crew one thousand credits for the safe passage that the requested wait allowed the tender to find.
+[STUB] The captain will not go faster. For once, that helps. Held clear, the sensors crew has time to plot where the false call would have drawn the tender, straight into the false emitter's reach. A new course goes onto the chart, wide of that reach, toward the starving lamp. One thousand credits come over from the captain for the hull the tender still has.
 ~ add("Credits", 1000)
 ~ note("gain", "[STUB] Credits +1,000")
 -> stub_distress_dark__after
 
 === stub_distress_dark__a3_cost ===
-[STUB] A pencil mark on the captain's chart fixes the distance the tender will keep while the call is checked. The hull stays back. Five hundred credits from your crew cover the captain's charge for holding off, buying the requested separation while the repeated message continues to occupy the open channel.
+[STUB] Holding station is a logged order on a keepers' tender, and the captain writes it out in full: time, bearing, reason requested by your crew. The hull stops. Beside the entry goes a charge to your crew, five hundred credits for the hold, itemised on its own line. Out in the dark the stock reply carries on, now with nobody moving toward it.
 ~ add("Credits", -500)
 ~ note("cost", "[STUB] Credits -500")
 -> stub_distress_dark__after
 
 === stub_distress_dark__a3_fail ===
-[STUB] The captain refuses any further waiting as the lamp's reported output drops again. The bow begins to turn. For the delay already incurred, your crew hands the captain fifteen hundred credits; direct contact through the sensors crew is now offered, allowing questions to reach the caller while the tender moves.
+[STUB] Another reading comes off the lamp, lower than the last, and the captain calls an end to waiting. The bow swings toward the call. Fifteen hundred credits are owed to the tender for the delay, and your crew settles them before the turn is finished. What the captain offers instead is a headset on the tender's sensors circuit, so questions can reach the caller while the hull is still moving.
 ~ add("Credits", -1500)
 ~ note("cost", "[STUB] Credits -1,500")
 -> stub_distress_dark__after
