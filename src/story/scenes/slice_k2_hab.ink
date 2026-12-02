@@ -1,11 +1,11 @@
 VAR k2_records_saved = false
 VAR k2_people_first = false
 === slice_k2_hab_scene ===
-The traffic hab sits on the dark lane, a squat drum ringed with antennae, and nothing on it answers. Your hails go out and come back to the same quiet. # bg:skirmish
+The traffic hab sits on the dark lane, a squat drum ringed with antennae, and nothing on it answers your hails. # bg:skirmish
 An unmarked cutter is already on the approach. No transponder, no name, its nose set for the hab’s docking arm.
 Then the traffic counter opens a channel, and a woman’s voice reads as if from a log.
 
-“Captain. Our air seals are failing. We sold the lane recordings to pay for them, and they are failing anyway. The council has voted stores and decks to whoever comes in clean. Keep that one off my arm and I will open you a route.”
+“Captain. Our air seals are failing. We sold the lane recordings to pay for them, and they are failing anyway. There is no cash left aboard. What our people cannot carry off, the council has voted to whoever comes in clean: stores and decks. Keep that one off my arm and I will open you a route.”
 -> slice_k2_hab__intercept
 === slice_k2_hab__intercept ===
 + [Run the cutter down #hint:Pilot / Astrogation]
@@ -15,11 +15,11 @@ Then the traffic counter opens a channel, and a woman’s voice reads as if from
 + [Jam its sensors and talk it off #hint:Electronics / Diplomat]
     -> roll("Electronics,Diplomat", 8, "", -> slice_k2_hab__i2_clean, -> slice_k2_hab__i2_cost, -> slice_k2_hab__i2_fail)
 === slice_k2_hab__i0_clean ===
-Your pilot lays the ship down the lane straight at the cutter’s nose and does not turn. The cutter does. It slides off the approach and keeps sliding until it is a shape among the far antennae, then nothing.
-“Logged,” the harbourmaster says. “The council pays for a clear arm. Fifteen hundred. I was told not to haggle.”
+Your pilot lays the ship down the lane straight at the cutter’s nose and does not turn. The cutter does. It slides off the approach until it is a shape among the far antennae.
+“Logged,” the harbourmaster says. “The council pays for a clear arm in stores: fifteen hundred’s worth. I was told not to haggle.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1500)
-~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The council pays for a clear docking arm.")
+~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Council-voted hab stores, for a clear docking arm, booked to your ship at their value.")
 -> slice_k2_hab__arrival_clean
 === slice_k2_hab__i0_cost ===
 The cutter breaks late. Your pilot holds the line a breath too long, and your ship’s flank takes the end of the docking arm on the way past. Plating buckles. The arm bends with it.
@@ -64,10 +64,10 @@ Your gunner’s fire goes wide where it matters. The cutter takes the hits it ca
 -> slice_k2_hab__arrival_fail
 === slice_k2_hab__i2_clean ===
 Your sensors pour noise across the cutter’s, and on the open channel your crew offers it the lane outward and no questions after. A long pause. Then the cutter turns from the arm and takes the offer.
-The harbourmaster heard every word. “That cost the hab no round and no crate,” she says. “The council pays for that kind of work. A thousand.”
+The harbourmaster heard every word. “That cost the hab no round and no sealant,” she says. “The council pays for that kind of work. A thousand, in stores.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1000)
-~ note("gain", "Scheduled: Credits +1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The council pays for a quiet approach.")
+~ note("gain", "Scheduled: Credits +1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Council-voted hab stores, for a quiet approach, booked to your ship at their value.")
 -> slice_k2_hab__arrival_clean
 === slice_k2_hab__i2_cost ===
 Blind and offered a way out, the cutter takes the bargain, but it backs off the docking arm with its grapples still set. The end clamp tears away with it.
@@ -126,7 +126,7 @@ A voice at the counter reports the lower lane clear. The lock cycles. The core h
 ~ k2_people_first = true
 ~ k2_records_saved = false
 The lane your crew tries to seal will not hold. Its seal reads good, then not, then good again, and the harbourmaster stops trusting it before anyone else does.
-“The docking arm,” she says. “We ferry from there.” She bills your ship five hundred for the second run and is already calling the lanes toward it. The residents are still waiting, but they have a route. The core shuts while she talks; its header is all the counter keeps.
+“The docking arm,” she says. “We ferry from there.” She bills your ship five hundred for the second run and is already calling the lanes toward it. The residents have a route. The core shuts while she talks; its header is all the counter keeps.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -500)
 ~ note("cost", "Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". A second ferry run, from the docking arm.")
@@ -135,10 +135,10 @@ The lane your crew tries to seal will not hold. Its seal reads good, then not, t
 ~ k2_people_first = false
 ~ k2_records_saved = true
 Your engineer opens the core housing under the counter and brings the ledger and manifest out whole, a moment before the connection fails.
-The harbourmaster pays fifteen hundred. “The council voted that the hab’s record should outlive the hab,” she says, and puts her palm flat on the ledger as she says it. Behind the sealed lanes, the residents wait on her ferry, and on her alone.
+The harbourmaster signs fifteen hundred in stores over to your ship. “The council voted that the hab’s record should outlive the hab,” she says, her palm flat on the ledger. Behind the sealed lanes, the residents wait on her ferry, and on her alone.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1500)
-~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The council pays to carry the hab’s record out.")
+~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Council-voted hab stores, for carrying the record out, booked to your ship at their value.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r1_cost ===
 ~ k2_people_first = false
@@ -162,10 +162,10 @@ A clerk passes over what the counter kept: the header and nothing under it. The 
 ~ k2_people_first = false
 ~ k2_records_saved = true
 Half your crew pulls the core; half keeps a single lane moving. The manifest comes out complete. The lane clears, and the one beside it does not.
-The harbourmaster pays a thousand for the record and writes the unfinished lanes under it in the same hand. “The council will want both entries,” she says. “What was carried and what was not.”
+The harbourmaster signs a thousand in stores over for the record and writes the unfinished lanes under it in the same hand. “The council will want both entries,” she says. “What was carried and what was not.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1000)
-~ note("gain", "Scheduled: Credits +1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The council pays for the record; the ferry is left unfinished.")
+~ note("gain", "Scheduled: Credits +1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Council-voted hab stores, for the record, booked to your ship at their value; the ferry is left unfinished.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r2_cost ===
 ~ k2_people_first = false
@@ -192,8 +192,8 @@ NAREL
 VOSUM
 ELTAR
 MEVAR
-RUDAS
-KELOR — no match on file
+OSKAV
+UTREL — no match on file
 - else:
 Manifest fragment: header retained. Six identifiers. No entries.
 }
