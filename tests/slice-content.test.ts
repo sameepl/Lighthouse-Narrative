@@ -106,6 +106,35 @@ function expected(id: string, path: Path) {
 // Before #90 lands the production catalog is deliberately unconfigured. Once
 // activated, every assertion below uses that real catalog and compiled story.
 describe.skipIf(data.season.status === 'unconfigured')('activated slice content', () => {
+  it('fits every shipped forced deadline within the cycle action budget', () => {
+    const { tutorialId, firstId, middleIds, finaleId } = roles();
+    const r = runner();
+    const playForced = (id: string, cycle: number) => {
+      const view = r.s.store.getState();
+      expect(view.cycle.cycle).toBe(cycle);
+      expect(view.cycle.actionsLeft).toBeGreaterThan(0);
+      expect(view.offers).toContainEqual(
+        expect.objectContaining({
+          entry: expect.objectContaining({ id }),
+          forced: true,
+          weak: id === finaleId && view.pursuitFull,
+        }),
+      );
+      expect(view.choices.some(choice => choice.id === 'endCycle')).toBe(false);
+      r.s.act(`offer:${id}`);
+      r.s.act('confirm');
+      complete(r, []);
+    };
+    playForced(tutorialId!, 1);
+    playForced(firstId, 1);
+    r.s.act('endCycle');
+    r.s.act('endCycle'); // Carry both middle keystones to their deadlines.
+    for (const id of middleIds) playForced(id, 3);
+    r.s.act('endCycle');
+    playForced(finaleId, 4);
+    expect(r.s.store.getState().ended).toBe(true);
+  });
+
   it('walks all 111 grade/choice paths with exact effects, flags and roll counts', () => {
     expect(roles()).toMatchObject({
       tutorialId: 'written_clause',

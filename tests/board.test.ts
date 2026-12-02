@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { data, type Encounter } from '../src/data';
-import { buildBoard, type BoardInput } from '../src/engine/board';
+import { buildBoard, refreshBoard, type BoardInput } from '../src/engine/board';
 import { createSeededRng } from '../src/engine/rng';
 
 const base = data.encounters.find(entry => entry.id === 'written_clause')!;
@@ -28,6 +28,13 @@ const input = (encounters: Encounter[], change: Partial<BoardInput> = {}): Board
 const ids = (board: ReturnType<typeof buildBoard>) => board.offers.map(offer => offer.id);
 
 describe('board selection', () => {
+  it('keeps eligible entries in draw order and recalculates unmet guarantees', () => {
+    const picked = [make('z', 'commercial', 8), make('x', 'crisis'), make('a', 'commercial', 5)];
+    const board = refreshBoard(input(picked, { resources: { Credits: 6 }, played: [{ id: 'x', cycle: 2 }] }));
+    expect(ids(board)).toEqual(['z', 'a']);
+    expect(board.unmetGuarantees).toEqual(['crisis']);
+  });
+
   it('uses all hard requirements and treats cost as affordability, not eligibility', () => {
     const required = make('required', 'commercial', 100, {
       requires: {

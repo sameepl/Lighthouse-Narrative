@@ -1,7 +1,7 @@
 import type { GameData } from '../data/validate';
 import { availableCrew } from './crew';
 import { assignmentReasons, confirmationReasons, preparationError } from './view';
-import { buildBoard } from '../engine/board';
+import { buildBoard, refreshBoard } from '../engine/board';
 import { earnEdge, endCycle, newCycleState } from '../engine/cycle';
 import { scheduleKeystones, type KeystoneRoles } from '../engine/keystones';
 import { createSeededRng } from '../engine/rng';
@@ -130,7 +130,6 @@ export class RunController {
       s.boardStatus = keys.length ? 'ready' : 'pursuit-full';
       return;
     }
-    const rng = createSeededRng(s.rngState);
     const roles = this.keystoneRoles;
     const roleIds = roles ? [roles.firstId, ...roles.middleIds, roles.finaleId] : [];
     const dueLead = this.configured
@@ -144,20 +143,20 @@ export class RunController {
           )
           .sort((a, b) => a.deadline - b.deadline || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))[0]?.availableWhen.lead
       : undefined;
-    const board = buildBoard(
-      {
-        ...common,
-        cycle: s.cycle.cycle,
-        encounters: s.encounterBoard ?? this.data.encounters,
-        played: s.played,
-        dueLead,
-      },
-      rng,
-    );
+    const input = {
+      ...common,
+      cycle: s.cycle.cycle,
+      encounters: s.encounterBoard ?? this.data.encounters,
+      played: s.played,
+      dueLead,
+    };
+    let board;
     if (s.encounterBoard === null) {
+      const rng = createSeededRng(s.rngState);
+      board = buildBoard(input, rng);
       s.encounterBoard = board.offers;
       s.rngState = rng.getState();
-    }
+    } else board = refreshBoard(input);
     s.offers = [
       ...keys,
       ...board.offers.map(entry => ({

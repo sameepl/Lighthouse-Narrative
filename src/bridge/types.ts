@@ -186,6 +186,8 @@ export interface SaveData {
   v: 4;
   /** Absent on saves written before content compatibility was checked. */
   contentStamp?: string;
+  /** ID of the unresolved roll at the end of events. */
+  pendingRollId?: number;
   ink: string;
   res: Record<string, number>;
   ledger: LedgerNote[];
@@ -194,7 +196,7 @@ export interface SaveData {
   run: RunState;
 }
 
-export type LegacySaveData = Omit<SaveData, 'v' | 'run'> & {
+export type LegacySaveData = Omit<SaveData, 'v' | 'run' | 'pendingRollId'> & {
   v: 3;
   run: Omit<RunState, 'ending' | 'cycle'> & { cycle: Omit<CycleState, 'arrears' | 'upkeepShortfall' | 'failed'> };
 };

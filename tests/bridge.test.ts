@@ -295,8 +295,12 @@ Clock {pursuit_full()}.
     choose(s, 'Trust');
     s.act('try');
     expect(view(s).choices.some(c => c.id === 'accept')).toBe(true);
-    expect(roundtrip(s).save()).toEqual(before);
+    const rolled = roundtrip(s);
+    expect(rolled.save()).toEqual(s.save());
+    expect(view(rolled)).toEqual(view(s));
+    rolled.act('accept');
     s.act('accept');
+    expect(rolled.save()).toEqual(s.save());
     const committed = s.save();
     expect(committed.run.crewTrust.priya).toBe(3);
     expect(committed.run.cycle.edgeEarnedCrewIds).toContain('priya');
@@ -585,6 +589,57 @@ Clock {pursuit_full()}.
     expect(view(s).boardStatus).toBe('pursuit-full');
     s.act('restart');
     expect(view(s).cycle).toMatchObject({ cycle: 1, actionsLeft: 2, pursuit: { value: 0 } });
+  });
+
+  it.each(['edge', 'accept'])('restores a direct pending roll and applies %s without rolling twice', action => {
+    const direct = new Compiler(`${readFileSync('src/story/lib/world.ink', 'utf8')}
+${readFileSync('src/story/lib/roll.ink', 'utf8')}
+-> END
+=== job ===
+-> roll("Diplomat", 20, "", -> done, -> done, -> done)
+=== done ===
+-> scene_end
+`)
+      .Compile()
+      .ToJson()!;
+    const options = { inkJson: direct };
+    const s = make(options);
+    enter(s);
+    expect(view(s).choices.map(c => c.id)).toEqual(['try', 'odds']);
+    const empty = roundtrip(s, options);
+    expect(view(empty)).toEqual(view(s));
+    const seed = s.save().run.rngState;
+    s.act('try');
+    const pending = s.save();
+    expect(pending.run.rngState).not.toBe(seed);
+    const loaded = roundtrip(s, options);
+    expect(loaded.save()).toEqual(pending);
+    expect(view(loaded)).toEqual(view(s));
+    expect(view(loaded).events.filter(e => e.type === 'roll')).toHaveLength(1);
+    const corrupt = { ...pending, pendingRollId: pending.pendingRollId! + 1 };
+    expect(() => make({ ...options, saved: corrupt })).toThrow('Invalid pending roll');
+    s.act(action);
+    loaded.act(action);
+    expect(loaded.save()).toEqual(s.save());
+    expect(view(loaded)).toEqual(view(s));
+    expect(view(loaded).phase).toBe('hub');
+  });
+
+  it('filters a mid-cycle board in its original order without consuming another board draw', () => {
+    const encounters = [
+      encounter('a'),
+      ...['b', 'c', 'd'].map(id => ({ ...encounter(id), layer: 'commercial' as const })),
+    ];
+    const s = make({ data: { ...fixture, encounters } });
+    const order = view(s).offers.map(o => o.entry.id);
+    expect(order).toHaveLength(4);
+    enter(s);
+    choose(s, 'Risk');
+    s.act('try');
+    const seedAfterRoll = s.save().run.rngState;
+    if (view(s).choices.some(c => c.id === 'accept')) s.act('accept');
+    expect(view(s).offers.map(o => o.entry.id)).toEqual(order.slice(1));
+    expect(s.save().run.rngState).toBe(seedAfterRoll);
   });
 
   it.each(['pick', 'try', 'edge', 'accept'] as const)(
