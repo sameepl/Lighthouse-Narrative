@@ -38,9 +38,15 @@ A test assignment.
     ~ trust("priya", -99)
     ~ trust("priya", 99)
     -> scene_end
++ [Bad resolution]
+    -> roll("Diplomat", 12, "", -> broken, -> broken, -> broken)
 + [Bad trust]
     ~ trust("missing", 1)
     -> scene_end
+=== broken ===
+~ add("Credits", 1)
+~ add("invalid", 1)
+-> scene_end
 === done ===
 A resolved test.
 -> scene_end
@@ -98,7 +104,9 @@ describe('Hub and scene bridge', () => {
     enter(s);
     choose(s, 'Finish');
     enter(s);
-    s = make({ data: configured, saved: s.save() });
+    const legacy = s.save();
+    delete legacy.contentStamp;
+    s = make({ data: configured, saved: legacy });
     choose(s, 'Finish');
     expect(view(s).cycle.actionsLeft).toBe(0);
     expect(view(s).boardStatus).toBe('actions-spent');
@@ -149,6 +157,8 @@ describe('Hub and scene bridge', () => {
     resumed.restart();
     expect(view(resumed).cycle.pursuit.length).toBe(data.rules.cycle.pursuit.sliceLength);
     expect(() => make({ data: hardenedFixture, saved, slice: false })).toThrow('mode');
+    const remapped = { ...configured, season: { ...sliceOnly, slice: { ...sliceOnly.slice, tutorialId: 'a' } } };
+    expect(() => make({ data: remapped, saved })).toThrow('Save content has changed');
     const full = make({ data: hardenedFixture }).save();
     expect(make({ data: hardenedFixture, saved: full }).save()).toEqual(full);
     expect(() => make({ data: configured, saved: full })).toThrow('Full mode is not configured');
@@ -576,6 +586,42 @@ Clock {pursuit_full()}.
     s.act('restart');
     expect(view(s).cycle).toMatchObject({ cycle: 1, actionsLeft: 2, pursuit: { value: 0 } });
   });
+
+  it.each(['pick', 'try', 'edge', 'accept'] as const)(
+    'rolls back a failed %s before it changes the save or view',
+    action => {
+      let rolls = 0;
+      const timing: string[] = [];
+      const s = make({
+        rng: () => {
+          rolls++;
+          if (rolls === 2) throw new Error('dice unavailable');
+          return action === 'try' ? [6, 6] : [1, 1];
+        },
+        onTiming: event => timing.push(event.type),
+      });
+      enter(s);
+      const risk = action === 'edge' ? 'Risk' : 'Bad resolution';
+      if (action !== 'pick') {
+        choose(s, risk);
+        s.act('odds');
+        if (action !== 'try') s.act('try');
+      }
+      const before = s.save();
+      const beforeView = structuredClone(view(s));
+      const count = timing.length;
+      expect(() => (action === 'pick' ? choose(s, 'Bad trust') : s.act(action))).toThrow();
+      expect(s.save()).toEqual(before);
+      expect(view(s)).toEqual(beforeView);
+      expect(timing).toHaveLength(count);
+      // A failed Edge reroll must leave the exact pending result playable without a second spend.
+      if (action === 'edge') {
+        s.act('accept');
+        expect(view(s).phase).toBe('hub');
+        expect(view(s).res.Edge).toBe(beforeView.res.Edge);
+      }
+    },
+  );
 
   it('rejects illegal actions without modifying the session', () => {
     const s = make(),

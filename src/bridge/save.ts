@@ -1,9 +1,19 @@
 import type { GameData } from '../data/validate';
 import { createSeededRng } from '../engine/rng';
-import type { LegacySaveData, SaveData } from './types';
+import type { LegacySaveData, Offer, SaveData } from './types';
+
+/** Stamp the active content. Activating the other mode does not change this run's season. */
+export function saveContentStamp(inkJson: string, { season, ...content }: GameData, slice: boolean): string {
+  const mode = season.status === 'configured' ? season[slice ? 'slice' : 'full'] : undefined;
+  const policy = slice && season.status === 'configured' ? (season.pursuitFull ?? 'forceFinale') : 'forceFinale';
+  const source = JSON.stringify([inkJson, content, mode, policy]);
+  let hash = 2166136261;
+  for (let i = 0; i < source.length; i++) hash = Math.imul(hash ^ source.charCodeAt(i), 16777619);
+  return (hash >>> 0).toString(16);
+}
 
 /** Reject broken persisted state before applying any part of it; caller can start fresh. */
-export function validateSave(save: SaveData | LegacySaveData, data: GameData): void {
+function validateSave(save: SaveData | LegacySaveData, data: GameData): void {
   const fail = () => {
     throw new Error(`Invalid version ${save.v} save`);
   };
@@ -84,10 +94,19 @@ export function validateSave(save: SaveData | LegacySaveData, data: GameData): v
     )
       fail();
   }
-  const ids = new Set([...data.encounters, ...data.keystones].map(entry => entry.id));
+  const keystoneIds = new Set(data.keystones.map(entry => entry.id));
+  if (s.completed.some(id => !keystoneIds.has(id)) || s.leads.some(id => !keystoneIds.has(id))) fail();
   const hasTitle = (entry: { title: unknown }) => typeof entry.title === 'string' && entry.title.length > 0;
   for (const offer of [...s.offers, ...(s.active ? [s.active] : [])])
-    if (!offer?.entry || !ids.has(offer.entry.id) || !hasTitle(offer.entry)) fail();
+    if (
+      !offer?.entry ||
+      !hasTitle(offer.entry) ||
+      typeof offer.forced !== 'boolean' ||
+      (offer.kind === 'encounter'
+        ? offer.weak !== false || !data.encounters.some(entry => entry.id === offer.entry.id)
+        : offer.kind !== 'keystone' || typeof offer.weak !== 'boolean' || !keystoneIds.has(offer.entry.id))
+    )
+      fail();
   for (const entry of s.encounterBoard ?? [])
     if (!entry || !data.encounters.some(value => value.id === entry.id) || !hasTitle(entry)) fail();
   const endingScene = save.v === 4 && save.run.ending === 'foreclosure' && s.phase === 'scene';
@@ -105,18 +124,32 @@ export function validateSave(save: SaveData | LegacySaveData, data: GameData): v
       fail();
 }
 
-/** Validate the entire legacy payload before adding defaults to a detached copy. */
+/** Normalize detached persisted state, replacing cached entries with current content. */
 export function migrateSave(save: SaveData | LegacySaveData, data: GameData): SaveData {
   validateSave(save, data);
   const copy = structuredClone(save);
-  if (copy.v === 4) {
-    // Previously shipped v4 saves kept the marker after the terminal run ended.
-    if (copy.run.phase === 'ended' && copy.run.cycle.failed) copy.run.ending = null;
-    return copy;
-  }
-  return {
-    ...copy,
-    v: 4,
-    run: { ...copy.run, ending: null, cycle: { ...copy.run.cycle, arrears: 0, upkeepShortfall: 0, failed: false } },
-  };
+  const current: SaveData =
+    copy.v === 4
+      ? copy
+      : {
+          ...copy,
+          v: 4,
+          run: {
+            ...copy.run,
+            ending: null,
+            cycle: { ...copy.run.cycle, arrears: 0, upkeepShortfall: 0, failed: false },
+          },
+        };
+  const canonical = (offer: Offer): Offer =>
+    offer.kind === 'encounter'
+      ? { ...offer, entry: data.encounters.find(entry => entry.id === offer.entry.id)! }
+      : { ...offer, entry: data.keystones.find(entry => entry.id === offer.entry.id)! };
+  const { run } = current;
+  run.offers = run.offers.map(canonical);
+  run.active = run.active && canonical(run.active);
+  run.encounterBoard =
+    run.encounterBoard?.map(cached => data.encounters.find(entry => entry.id === cached.id)!) ?? null;
+  // Previously shipped v4 saves kept the marker after the terminal run ended.
+  if (run.phase === 'ended' && run.cycle.failed) run.ending = null;
+  return current;
 }

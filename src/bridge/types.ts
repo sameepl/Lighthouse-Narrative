@@ -184,6 +184,8 @@ export interface GameView {
 }
 export interface SaveData {
   v: 4;
+  /** Absent on saves written before content compatibility was checked. */
+  contentStamp?: string;
   ink: string;
   res: Record<string, number>;
   ledger: LedgerNote[];
