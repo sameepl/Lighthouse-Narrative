@@ -58,16 +58,18 @@ describe('versioned browser persistence', () => {
     expect(values.size).toBe(1);
     values.clear();
     const slice = new GameSession({ inkJson, data, slice: true }).save();
+    delete slice.contentStamp;
     values.set('lighthouse-narrative-slice-save-v4', JSON.stringify(slice));
     const beforeSlice = new Map(values);
     expect(readSavedGame()).toBeNull();
     const priorSeason = data.season;
     data.season = simulationSeason;
     try {
-      expect(readSavedGame()!.save()).toEqual(slice);
+      expect(readSavedGame()!.save()).toEqual({ ...slice, contentStamp: expect.any(String) });
       expect(values).toEqual(beforeSlice);
-      values.set('lighthouse-narrative-save-v4', JSON.stringify(original));
-      expect(readSavedGame()!.save()).toEqual(original);
+      const legacyFull = { ...original, contentStamp: undefined };
+      values.set('lighthouse-narrative-save-v4', JSON.stringify(legacyFull));
+      expect(readSavedGame()!.save()).toEqual({ ...original, contentStamp: expect.any(String) });
     } finally {
       data.season = priorSeason;
     }

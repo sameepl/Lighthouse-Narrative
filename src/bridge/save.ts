@@ -2,16 +2,18 @@ import type { GameData } from '../data/validate';
 import { createSeededRng } from '../engine/rng';
 import type { LegacySaveData, Offer, SaveData } from './types';
 
-/** Stamp the content that interprets saved state. Season activation can add a new mode. */
-export function saveContentStamp(inkJson: string, { season: _season, ...content }: GameData): string {
-  const source = inkJson + JSON.stringify(content);
+/** Stamp the active content. Activating the other mode does not change this run's season. */
+export function saveContentStamp(inkJson: string, { season, ...content }: GameData, slice: boolean): string {
+  const mode = season.status === 'configured' ? season[slice ? 'slice' : 'full'] : undefined;
+  const policy = slice && season.status === 'configured' ? (season.pursuitFull ?? 'forceFinale') : 'forceFinale';
+  const source = JSON.stringify([inkJson, content, mode, policy]);
   let hash = 2166136261;
   for (let i = 0; i < source.length; i++) hash = Math.imul(hash ^ source.charCodeAt(i), 16777619);
   return (hash >>> 0).toString(16);
 }
 
 /** Reject broken persisted state before applying any part of it; caller can start fresh. */
-function validateSave(save: SaveData | LegacySaveData, data: GameData, stamp: string): void {
+function validateSave(save: SaveData | LegacySaveData, data: GameData): void {
   const fail = () => {
     throw new Error(`Invalid version ${save.v} save`);
   };
@@ -25,7 +27,6 @@ function validateSave(save: SaveData | LegacySaveData, data: GameData, stamp: st
     !save.run
   )
     fail();
-  if (save.contentStamp !== undefined && save.contentStamp !== stamp) throw new Error('Save content has changed');
   const s = save.run,
     c = s.cycle;
   if (
@@ -124,8 +125,8 @@ function validateSave(save: SaveData | LegacySaveData, data: GameData, stamp: st
 }
 
 /** Normalize detached persisted state, replacing cached entries with current content. */
-export function migrateSave(save: SaveData | LegacySaveData, data: GameData, stamp: string): SaveData {
-  validateSave(save, data, stamp);
+export function migrateSave(save: SaveData | LegacySaveData, data: GameData): SaveData {
+  validateSave(save, data);
   const copy = structuredClone(save);
   const current: SaveData =
     copy.v === 4
@@ -150,6 +151,5 @@ export function migrateSave(save: SaveData | LegacySaveData, data: GameData, sta
     run.encounterBoard?.map(cached => data.encounters.find(entry => entry.id === cached.id)!) ?? null;
   // Previously shipped v4 saves kept the marker after the terminal run ended.
   if (run.phase === 'ended' && run.cycle.failed) run.ending = null;
-  current.contentStamp = stamp;
   return current;
 }

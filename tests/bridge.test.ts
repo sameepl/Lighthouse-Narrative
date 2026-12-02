@@ -157,6 +157,8 @@ describe('Hub and scene bridge', () => {
     resumed.restart();
     expect(view(resumed).cycle.pursuit.length).toBe(data.rules.cycle.pursuit.sliceLength);
     expect(() => make({ data: hardenedFixture, saved, slice: false })).toThrow('mode');
+    const remapped = { ...configured, season: { ...sliceOnly, slice: { ...sliceOnly.slice, tutorialId: 'a' } } };
+    expect(() => make({ data: remapped, saved })).toThrow('Save content has changed');
     const full = make({ data: hardenedFixture }).save();
     expect(make({ data: hardenedFixture, saved: full }).save()).toEqual(full);
     expect(() => make({ data: configured, saved: full })).toThrow('Full mode is not configured');

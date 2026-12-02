@@ -37,7 +37,7 @@ export interface SessionOptions extends RunOptions {
 
 export class GameSession {
   readonly store: StoreApi<GameView>;
-  private readonly contentStamp: string;
+  private contentStamp!: string;
   private story!: Story;
   private game!: GameState;
   private run!: RunController;
@@ -56,7 +56,6 @@ export class GameSession {
   private timingStarted = false;
 
   constructor(private opts: SessionOptions) {
-    this.contentStamp = saveContentStamp(opts.inkJson, opts.data);
     this.store = createStore<GameView>(() => ({}) as GameView);
     this.init(opts.saved ?? null);
   }
@@ -71,7 +70,7 @@ export class GameSession {
     const { data, inkJson } = this.opts;
     this.errors = [];
     let slice = this.run?.slice ?? this.opts.slice;
-    const restored = saved && migrateSave(saved, data, this.contentStamp);
+    const restored = saved && migrateSave(saved, data);
     if (restored) {
       const { length, sliceLength } = data.rules.cycle.pursuit;
       const stored = restored.run.cycle.pursuit.length;
@@ -82,6 +81,9 @@ export class GameSession {
         throw new Error('Saved run mode does not match requested mode');
     }
     this.run = new RunController(data, { ...this.opts, slice });
+    this.contentStamp = saveContentStamp(inkJson, data, this.run.slice);
+    if (restored?.contentStamp !== undefined && restored.contentStamp !== this.contentStamp)
+      throw new Error('Save content has changed');
     this.story = new Story(inkJson);
     this.story.onError = msg => this.errors.push(msg);
     this.bindExternals();
@@ -215,6 +217,7 @@ export class GameSession {
       checkIndex: this.checkIndex,
       showOdds: this.showOdds,
       bg: this.bg,
+      contentStamp: this.contentStamp,
       snapshot: this.snapshot,
       timingStarted: this.timingStarted,
     });
