@@ -29,11 +29,11 @@ for (const keep of [true, false]) {
       rolls = 0,
       accepted = 0;
     async function play(title: string, firstChoice = 0) {
-      await page
-        .locator('.board-card')
-        .filter({ has: page.locator('.board-title', { hasText: title }) })
-        .click();
-      await expect(page.getByRole('heading', { name: `Prepare assignment: ${title}`, exact: true })).toBeVisible();
+      // Match by substring so a keystone plays whether its title still carries a [STUB] prefix or is final prose.
+      const card = page.locator('.board-card').filter({ has: page.locator('.board-title', { hasText: title }) });
+      const shown = (await card.locator('.board-title').textContent())!;
+      await card.click();
+      await expect(page.getByRole('heading', { name: `Prepare assignment: ${shown}`, exact: true })).toBeVisible();
       await page.getByRole('button', { name: /Confirm assignment/ }).click();
       await expect.poll(async () => (await saved(page)).run.phase).toBe('scene');
       let choice = 0;
@@ -80,15 +80,15 @@ for (const keep of [true, false]) {
       await play((await card.locator('.board-title').textContent())!);
     }
     await play('The Written Clause');
-    await play('[STUB] The Passenger');
+    await play('The Passenger');
     await boundary(1);
     await roster();
-    await play('[STUB] The Silent Hab');
+    await play('The Silent Hab');
     await boundary(2);
-    await play('[STUB] The Dark Lane');
+    await play('The Dark Lane');
     await roster();
     await boundary(3);
-    await play('[STUB] The Asking', keep ? 0 : 1);
+    await play('The Asking', keep ? 0 : 1);
     await expect(page.getByRole('button', { name: 'Play again', exact: true })).toBeVisible();
     const end = await saved(page);
     expect(scenes).toBe(7);
