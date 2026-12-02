@@ -6,6 +6,7 @@ import type { GameView } from '../src/bridge/types';
 import { storyData } from './helpers';
 import inkJson from '../src/story/main.ink';
 import { Prepare } from '../src/ui/components/Prepare';
+import { Briefing } from '../src/ui/components/Briefing';
 
 const render = (view: Pick<GameView, 'active' | 'preparation' | 'choices'>) =>
   renderToStaticMarkup(createElement(Prepare, { ...view, onAct: () => {} }));
@@ -20,6 +21,8 @@ describe('Prepare projection rendering', () => {
     const s = session();
     const v = s.store.getState();
     const member = v.preparation!.crew.find(c => c.crewId === 'priya')!;
+    member.role = 'Projected crew role';
+    v.preparation!.ships[0]!.role = 'Projected ship role';
     member.assist.n = 7; // Deliberately distinct from the trust-derived value: render the projection.
     const html = render(v);
     for (const text of [
@@ -30,6 +33,9 @@ describe('Prepare projection rendering', () => {
       '+7 Diplomat assist',
       'Trust 0',
       'Trait: fine print',
+      '<details><summary>About Priya',
+      '<p>Projected crew role</p>',
+      '<p>Projected ship role</p>',
       'Unavailable for assignment',
       'Ready to confirm',
     ])
@@ -53,7 +59,10 @@ describe('Prepare projection rendering', () => {
     html = render(v);
     expect(html).toContain('Busy this cycle');
     expect(html).toMatch(/aria-pressed="true" disabled=""/);
-    expect(html.match(/<button\b/g)).toHaveLength(v.preparation!.ships.length + v.preparation!.crew.length);
+    const profileCount = v.preparation!.ships.length + v.preparation!.crew.length;
+    expect(html.match(/<button\b/g)).toHaveLength(profileCount);
+    expect(html.match(/<\/button><details><summary>/g)).toHaveLength(profileCount);
+    expect(html.match(/<details open/g)).toBeNull();
     s.act('cancel');
     expect(s.store.getState().phase).toBe('hub');
     expect(s.save().run.assignments).toEqual({ shipId: null, crewIds: [] });
@@ -77,5 +86,15 @@ describe('Prepare projection rendering', () => {
     ])
       expect(html).toContain(text);
     expect(html).not.toContain('Ready to confirm');
+  });
+});
+
+describe('Opening briefing', () => {
+  it('can be skipped by continuing past the collapsed disclosure', () => {
+    const preparation = session().store.getState().preparation!;
+    const html = renderToStaticMarkup(createElement(Briefing, { preparation }));
+    expect(html).toContain('<details class="briefing"><summary>Opening briefing</summary>');
+    expect(html).toContain('Fast, armoured, quiet escort.');
+    expect(html).toContain('Seneschal and liaison');
   });
 });

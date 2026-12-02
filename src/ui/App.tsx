@@ -5,6 +5,7 @@ import { Feed } from './components/Feed';
 import { Dock } from './components/Dock';
 import { Board } from './components/Board';
 import { Background } from './components/Background';
+import { Briefing } from './components/Briefing';
 import { Prepare } from './components/Prepare';
 import { SheetPanel } from './components/SheetPanel';
 import { openingTutorial, tutorialBoardHint } from './components/Board.labels';
@@ -160,6 +161,7 @@ function ActiveGame({ session }: { session: ReturnType<typeof newGame> }) {
           }}
         />
       )}
+      {showPrepare && view.preparation && <Briefing preparation={view.preparation} />}
       {showBoard && <Hint id="board" text={openingTutorial(view.offers, view.cycle) ? tutorialBoardHint : undefined} />}
       {showPrepare && <Hint id="prepare" />}
       {view.odds && <Hint id="odds" />}

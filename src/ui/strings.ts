@@ -126,10 +126,15 @@ export const onboarding = {
   dismiss: 'Dismiss hint',
   hints: {
     board: 'Board: choose an offer to inspect it before committing.',
-    prepare: 'Prepare: assign available crew and a ship, then confirm. Back spends nothing.',
+    prepare: 'Prepare: assign available crew and a ship, then confirm. Cancel spends nothing.',
     odds: 'Odds: inspect success chances before rolling. Back returns to the choice.',
     edge: 'Edge: spend one to reroll a failure (it may fail again), or upgrade a success with a cost to clean without rolling. Accept keeps the outcome without spending Edge.',
   },
+};
+
+export const briefingCopy = {
+  title: 'Opening briefing',
+  body: 'Open the profiles beside ship and crew choices to learn more.',
 };
 
 export const timingExportLabel = 'Export timing log';
