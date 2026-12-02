@@ -88,3 +88,40 @@ Thank you, very useful. We have used your answers. A few small gaps; short answe
 ## 5. Mining the campaign for writing and balancing data
 
 The full request is a standalone, shareable file: [`canon/mining-request.md`](canon/mining-request.md). Give that file to the planning thread as is. It lists the items in tiers (Tier 1 is what the 20-minute slice needs), the tagging and spoiler rules, the size limits, and exactly where each answer is filed. M0 does not depend on any of it.
+
+## 6. Confirmations for the written keystones (issue #103)
+
+K1, K2, K3 and K5 now have written prose (PRs #220 to #223). The prose stays inside the planner's earlier answers, but the writers added a few small details that no file supports, and a few earlier answers should be confirmed against the actual lines. Give this block to the planning thread as is. Short answers are fine; tag each `[PLAYED]`, `[GM-ONLY]`, `HELD` or `(TBD)` and say whether it is safe for player-visible text. The compiled game is public.
+
+```
+Thank you. The four Season 1 keystone scenes are now written. Please check these against your files:
+
+1. K3 shows the folder header on screen with "Second removal. Signed: H.M." (Hollis Merrow's initials, from
+   your earlier answer). Are those the right initials to show, and is it safe to show them on a record line with
+   nothing else about what was removed?
+2. K5 puts a separate line beside Marcus's request on the console: "Recovered folder: second removal, signed H.M."
+   Is it safe for the two records (Merrow's second removal and Marcus's own request) to sit side by side, or would
+   that suggest they are the same record? If it does, tell us how to keep them apart.
+3. K5: Ariadne says "I am not able to say" about the removal record. After Reaffirm she says "I notice that I am
+   relieved. I am not certain I am entitled to be." After Withdraw she says "I notice I am lighter without it, and I
+   would like that recorded as a fact, not a verdict," and one line says "Striking it spends some of the trust it was
+   built on." (All new, modelled on your played "I notice that I would prefer".) Do these fit her, and is the mixed
+   relief and guilt a fair reading of your tone note?
+4. K3: the survey lead hands over a scrap with no name, "a hand's note", showing only a bearing "could be wrong".
+   Is that a safe way to show Jonah's report, with no mention of listening, a lane or a number?
+5. K1: the passenger is a transfer clerk, an adult and unnamed. The screen prints: "Survey Service personnel
+   authorisation, not revoked, one prior access." Is the line still safe as written, and is "Custody to the
+   creditor" an acceptable phrase on a collection writ, or would you rather it not suggest the passenger is held?
+6. K2: the traffic hab's harbourmaster is "she", the hab has no cash and pays in council-voted stores, and the
+   scene says the ledger lists the ship "under eleven clean years". Are any of those inventions a problem
+   (the harbourmaster, the council, the number of years)?
+7. The owner approved the three Fenrir Gap sensory details for K3 (hiss on every band, cold, flickering readouts).
+   Please confirm they are consistent with your files, or tell us what to change.
+8. Two placeholders in other scenes are still `[NEW]` and need a yes or no: a smell of cold dust on old cable
+   (the east relay) and a smell of warm electronics (the dark stretch). Safe to use as written?
+9. Anything in the four scenes that contradicts a HELD item (Contact 1, Tally's name and number, Helena's and
+   Adrian's whereabouts), or that you would not want a player to read in a public demo?
+```
+
+Answers go in `canon/keystones/` (a new file for each keystone changed) with the usual `STATUS` header; the owner records any ruling in `canon/owner-decisions.md`.
+
