@@ -52,7 +52,9 @@ Bridge lane (one at a time, in this order): #28, #21, #20, #22, #25. Schema and 
 
 ## M1: 20-minute slice (about 13,500 authored words)
 
-4 cycles. Keystones K1, K2, K3, K5. Six encounters (Courier, Distress call, Scout, Trade run, Salvage, Standoff, one each, with complications). Two endings. Planner follow-up 1 is in (`canon/planner-followup-1.md`); a few gaps remain (`planner-prompts.md`, prompt 4).
+The [playable slice](SLICE.md) is active. Four cycles include the tutorial, K1, K2, K3 and K5, plus up to two encounters from a roster of six on the planned route. The finale has two endings; arrears can trigger foreclosure. No complication tables in M1.
+
+Current follow-up: roster prose (#164), remaining planner confirmations (#103), fresh-run seeding and ordinary-play foreclosure reachability (#183), and timed real-device playtests. Save validation and pending-roll recovery shipped in #184 and #185.
 
 ## M2: 30-minute lean (about 25,000 words)
 
@@ -66,10 +68,9 @@ Bridge lane (one at a time, in this order): #28, #21, #20, #22, #25. Schema and 
 
 - Rename "Edge"? (open question in `game-design.md`)
 - PWA support (offline, install prompt)
-- Playwright end-to-end tests in CI
 - Parallax and jump-shimmer animation
 
-## Codex planning follow-up
+## Historical planning checkpoint (2026-10-23)
 
 As of 2026-10-23, planner PR #13 and the implementation PRs listed above are merged. The [work plan](WORK_PLAN.md) records current evidence, remaining scope gates and routing. The planner and canon documents are indexed in `canon/README.md`; owner rulings there govern what may be used. These status notes adopt no new canon rulings.
 

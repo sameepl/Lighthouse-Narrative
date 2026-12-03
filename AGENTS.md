@@ -2,7 +2,7 @@
 
 Instructions for any coding agent (Codex, Claude Code, Copilot, local or open-weight models) and for people.
 Folders under `src/` have their own short `AGENTS.md`; when you work in a folder, the closest one wins.
-Workflow details: `docs/AGENT_WORKFLOW.md`. Game design: `docs/game-design.md`. Plan: `docs/ROADMAP.md`.
+Workflow: [`docs/AGENT_WORKFLOW.md`](docs/AGENT_WORKFLOW.md). Runtime: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design: [`docs/game-design.md`](docs/game-design.md). Plan: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## What this is
 
@@ -16,7 +16,7 @@ Marcus Torin, the player character, is never written for.
 | `npm ci` | Install exactly what the lockfile says (do this first) |
 | `npm run dev` | Dev server |
 | `npm run new:scene -- --id <id> --archetype <a> --layer <crisis\|commercial>` | Create an ink scene and encounter JSON with valid `[STUB]` placeholders; see `docs/WRITING.md` |
-| `npm run check` | **Run before every commit and PR.** Format check, typecheck, tests, build |
+| `npm run check` | **Run before every commit and PR.** Format check, content lint, typecheck, tests, build |
 | `npm test` | Rules tests, data validation, scripted playthroughs and an exhaustive walk of every story branch |
 | `npm run format` | Fix formatting (Prettier). Do not hand-format or reformat unrelated files |
 
@@ -25,7 +25,7 @@ Marcus Torin, the player character, is never written for.
 - `src/story/`: **ink only** (the writing). No numbers or rules in ink beyond calling `roll`, `res`, `add`, `note`. See `docs/WRITING.md`.
 - `src/engine/`: pure TypeScript rules (rolls, odds, grading, Edge, resources). No ink, no React, no DOM. Unit-tested.
 - `src/data/`: JSON data validated by zod (`schema.ts`, `validate.ts`). Validation runs in dev and tests, never in the production bundle.
-- `src/bridge/session.ts`: the only place ink, engine and UI meet. Ink owns narrative flags; the engine owns numbers.
+- `src/bridge/`: `GameSession` coordinates Ink and the engine and publishes `GameView` for the UI. Ink owns narrative flags; the engine defines numeric rules.
 - `src/ui/`: React. Reads the session's zustand store. Never touches ink directly.
 - `plugins/vite-plugin-ink.ts`: compiles `.ink` at build time. Adding a file to `src/story/scenes/` needs no other edit.
 
