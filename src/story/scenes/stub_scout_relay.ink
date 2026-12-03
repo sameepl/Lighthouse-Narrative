@@ -54,7 +54,7 @@
 -> stub_scout_relay__after
 
 === stub_scout_relay__a3_cost ===
-[STUB] The burn fits two lanes equally well. To settle it, your ship makes a short jump down the likelier one and back again. At the far end the scope shows the hull's drive wake, faint but there. That round trip empties fifteen hundred credits of fuel from your tanks. Holding a burn chart of his own, the master only nods at the reading.
+[STUB] The burn fits two lanes. The last plotted point falls closer to one of them. Your ship makes a short jump down that lane and back again. At the far end the scope shows the hull's drive wake, faint but there. That round trip empties fifteen hundred credits of fuel from your tanks. Holding a burn chart of his own, the master only nods at the reading.
 ~ add("Credits", -1500)
 ~ note("cost", "[STUB] Credits -1,500: your crew burns a jump of fuel to check the plot for the hauler master")
 -> stub_scout_relay__after

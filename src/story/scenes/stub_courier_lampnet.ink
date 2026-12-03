@@ -36,7 +36,7 @@
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a2_cost ===
-[STUB] An answer does come, with a price fixed to it. The hull wants a thousand credits before it says anything, and your crew sends them. Its reply is short: it watches the net. It does not move off. Behind it, the tender takes the parts and closes its catcher.
+[STUB] An answer does come, with a price fixed to it. The hull wants a thousand credits before it says anything, and your crew sends them. Its reply gives no name. With the lane still blocked, the tender swings its catcher around the stern to take the parts. Your ship holds between the two hulls until the tender clears.
 ~ add("Credits", -1000)
 ~ note("cost", "[STUB] Credits -1,000. The watching hull charges your crew for its answer.")
 -> stub_courier_lampnet__after
@@ -48,7 +48,7 @@
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a3_clean ===
-[STUB] The relay buoy slips out on the far side of your ship and drifts the case in behind the tender. The stranger keeps its bow on your ship the whole time. It never sees the hand-off. The keeper signs for the parts, and the tender pays out one thousand credits. A little later the watcher gives up its station and falls back into the net.
+[STUB] The relay buoy slips out on the far side of your ship and drifts the case in behind the tender. The stranger keeps its bow on your ship the whole time. It never sees the hand-off. The keeper signs for the parts, and the tender pays out one thousand credits. When the tender pulls clear, the stranger’s lights still sit a hull-length off.
 ~ add("Credits", 1000)
 ~ note("gain", "[STUB] Credits +1,000. The keepers' tender pays your crew for a delivery the watching hull never saw.")
 -> stub_courier_lampnet__after
@@ -60,7 +60,7 @@
 -> stub_courier_lampnet__after
 
 === stub_courier_lampnet__a3_fail ===
-[STUB] Midway over, the buoy goes dead with the case still clamped to it. On the plot, which never tells your crew where anything is, both of them simply vanish. Finding them takes the captain's crew an hour with a hook, and costs yours five hundred credits. The case comes back sealed. The captain puts your ship first in the queue for the next lane the log calls quiet.
+[STUB] Midway over, the buoy goes dead with the case still clamped to it. On the plot, which never tells your crew where anything is, both of them simply vanish. Finding them takes the captain's crew an hour with a hook, and costs yours five hundred credits. The case comes back sealed. The captain puts your ship first in the queue for a fresh lane check before another launch.
 ~ add("Credits", -500)
 ~ note("cost", "[STUB] Credits -500. Your crew pays the captain on station for recovering the case.")
 -> stub_courier_lampnet__after
