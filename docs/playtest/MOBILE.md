@@ -16,7 +16,7 @@ revision. Also use desktop keyboard and at least one VoiceOver or TalkBack run.
 | Screen reader | Read Board, Prepare, roll result, upkeep and ending | Names/states and transitions understandable; no duplicate/conflicting announcements | Pending |
 | Motion | Enable OS reduced motion before launch | No unnecessary movement; no loss of feedback | Pending |
 | Resume | Background/close tab after accepted outcome, upkeep and ending; reopen same URL | Correct continuation, balances/evidence unchanged | Pending |
-| Recovery gap | Reload before accepting a rolled result | Record #185; do not mark passed while it rewinds the choice | Known gap |
+| Pending roll | Reload after **Try it**, with Edge available, then tap **Continue** | The same result returns. Accept or spend Edge and confirm the scene completes once | Pending device retest |
 | Restart | Play again after ending; reload | Fresh Board; prior ending/evidence absent | Pending |
 
 For every failure record the exact step, expected/actual result, device and
@@ -26,8 +26,8 @@ and add the revision/retest result rather than overwriting the evidence.
 
 ## Automation scope
 
-After PR #189 merges, `npm run e2e` runs the existing production Chromium smoke
-plus demo QA checks. Until then, main has the original smoke suite only.
+`npm run e2e` runs the production Chromium smoke and demo QA checks. The
+pending-roll case exercises the production resume flow as of #185.
 Automated font enlargement approximates text reflow; it is not browser pinch zoom.
 Keyboard/dialog focus and minimum button dimensions are assertions, not substitutes
 for manual screen-reader comprehension or colour-contrast measurement.

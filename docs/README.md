@@ -2,6 +2,8 @@
 
 | Doc | What it is | Edited by |
 |---|---|---|
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Runtime ownership, scheduling, persistence and verification | core |
+| [`SLICE.md`](SLICE.md) | The playable demo, pacing and remaining playtest work | owner and core agents |
 | [`game-design.md`](game-design.md) | The game's design: scale targets, loop, meters, keystones, roster, branching policy, milestones | owner and core agents |
 | [`ROADMAP.md`](ROADMAP.md) | Milestones M0 to M3, task order and status | anyone (status), core (structure) |
 | [`reviews/`](reviews/) | Reviews of delivered work, with findings and the issues they produced | reviewer (core) |

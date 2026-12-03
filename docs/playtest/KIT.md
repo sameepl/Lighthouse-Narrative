@@ -12,9 +12,9 @@ Git unless the participant agrees to sharing them. Do not record audio/video by 
   browser/OS, device, theme and text size. The visible 0.1.0 stamp is not a unique revision.
 - Use a fresh browser profile/device or ask whether replacing the existing save
   is okay. Never clear a participant's browser data for them.
-- Check known issues #183–#185 (status below is as of baseline `96e8676`). Randomized fresh runs, ordinary-play foreclosure,
-  save-content compatibility and unresolved-roll recovery are not established fixes.
-  Current fresh runs use the same seed; repeated routes are not independent balance samples.
+- Check the tested revision and issue #183. Fresh demo runs use the same seed,
+  so repeated routes are not independent balance samples. Ordinary-play foreclosure
+  reachability still needs validation. The save validation and pending-roll fixes shipped in #184 and #185.
 - Try the launch steps yourself. Reserve 30 minutes, including debrief.
 - Optional: use timing=1; explain the file and obtain agreement before collecting it.
 
@@ -59,8 +59,7 @@ they do not prove universal usability or statistical balance.
 ## Current technical evidence
 
 Production Chromium smoke covers both K5 endings, upkeep reload and restart.
-Companion PR #189 adds browser-state checkpoints and
-mobile layout checks; these are not in main until that PR merges. A known expected failure must remain visible as a gap,
-not be described as passing. Foreclosure UI fixture checks do not demonstrate
-that foreclosure is reachable through ordinary production play (#183).
+Demo QA includes browser-state checkpoints, mobile layout checks, save fallback
+and recovery of an unresolved roll. Foreclosure UI fixture coverage is separate
+from ordinary-play reachability (#183).
 Real iPhone/Android and assistive-technology results are pending until entered.

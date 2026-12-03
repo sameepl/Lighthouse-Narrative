@@ -82,7 +82,7 @@ Hub: brief, news, upkeep -> board of offers -> Prepare (ship, crew) -> Action 1 
 |---|---|---|
 | **Credits** | 0 and up | Pays upkeep and buy-ins. Below the Cr40,000 reserve is a warning state. |
 | **Edge** | pool of 3 per run | Re-roll a failure, or upgrade a success-with-a-cost to clean. **One pool for the whole run; no refresh.** Earned back only when a crew member reaches trust 3 (+1 each, never above 3). |
-| **Renown** | 0 to 5 | How far your name carries. Raises the pay and quality of commercial offers. Also makes you easier to find (see Pursuit). |
+| **Renown** | 0 to 5 | How far your name carries. At Renown 3 or above, cycle settlement advances Pursuit by one extra step. Better commercial offers are a future design lever. |
 | **Strain** | 0 to 5 | Strain with the Compact: how much of Renata's patience you have used. Pays off in keystones. |
 | **Pursuit clock** | 6 segments (4 in the slice) | The narrative clock. Each cycle adds 1, plus 1 if Renown is 3 or more, plus 1 for a loud choice, minus 1 for a quiet choice. These modifiers add independently; Pursuit stays between 0 and the clock length. The story can also advance it directly (for example opening an authenticated channel for Ariadne: +2; asking her a question does not tick the clock, per `canon/owner-decisions.md` section 7). The slice uses `hardenFinale`: a full clock makes K5 harder while its cycle-4 schedule holds. A season with `forceFinale`, or no policy, retains the original immediate finale trigger. |
 
@@ -154,7 +154,7 @@ Each archetype is a template with a complication table, so it can repeat.
 
 1. Build the eligible pool: requirements met, not already played (or cooled down).
 2. **Guarantees:** one crisis, two to three commercial offers (one affordable, one a stretch), and a keystone lead when one is due.
-3. Draw by weight with a **seeded RNG**. The seed is saved, so saves and replays are reproducible and testable.
+3. Draw by weight with a **seeded RNG**. The RNG state is saved so continuing a run preserves its draw and roll sequence.
 4. Record played encounters in saved state. Repeatables get a cooldown and a different complication each time.
 5. **Keystones are never random.**
 
@@ -174,7 +174,7 @@ Marcus's missing memories link him to people, and some people want what he lost.
 
 Revised after the planner's notes (`canon/design-impact.md`). Keystone titles, the pieces and K5's stances are proposals until the design PR is merged. `[GM-ONLY]` canon is usable in text only if it is on the authorised list (`canon/owner-decisions.md`).
 
-Each of K2 to K4 yields one **piece** of the picture, delivered as evidence the world shows (never as Marcus's thoughts):
+Each of K2 to K4 is designed to yield one **piece** of the picture, delivered as evidence the world shows (never as Marcus's thoughts):
 
 | Piece | What it is | Evidence the world shows |
 |---|---|---|
@@ -184,48 +184,43 @@ Each of K2 to K4 yields one **piece** of the picture, delivered as evidence the 
 
 **The price of knowing.** The canon facts are authorised (`canon/owner-decisions.md`): Ariadne tells Marcus things only if asked, and authenticating her on an open channel tells the Section where she is. So opening a channel for her is a choice with a cost: a Pursuit tick of +2. Asking her a question does not tick the clock (owner ruling, `canon/owner-decisions.md` section 7).
 
-### Keystones (working titles)
+### Keystones
 
 | # | Keystone | Elevates | Premise | The hard choice | Evidence of the past | Piece |
 |---|---|---|---|---|---|---|
-| **K1** | **The Passenger** | Courier | A routine courier booking: the passenger is being hunted, and recognises Marcus | Shelter them, hand them over, or smuggle them out, with the Compact watching | The passenger knows details no stranger should; a credential that still opens a terminal | opens the pursuit |
-| **K2** | **The Silent Hab** | Distress call | A hab on a dark lane is failing, and nothing answers hails. A unmarked cutter has come to strip it: the slice's ship-versus-ship beat comes first (`SLICE.md`) | Whom or what to save with limited time and air: the people or the records | A manifest of six identifiers, one of which matches no one | The Six |
-| **K3** | **The Dark Lane** | Scout | Chart the lane that went dark, a segment with no chart | Publish what you find (Renown, but it exposes you) or keep it quiet | The sealed folder, opened on screen: its number matches the segment (placeholder "Segment SEG-0417, ship and leg (TBD)"), and Merrow's initials are on the second removal | Removed |
+| **K1** | **The Passenger** | Courier | A creditor's writ stops a courier booking at the gate | Shelter the passenger, hand them to the writ clerk and settle the booking, or smuggle them out | A terminal prints an active credential without identifying its holder | opens the pursuit |
+| **K2** | **The Silent Hab** | Distress call | A hab on a dark lane is failing, and nothing answers hails. An unmarked cutter has come to strip it: the slice's ship-versus-ship beat comes first (`SLICE.md`) | Ferry the residents, recover the records, or split the crew | A manifest of six identifiers, one of which matches no one | The Six |
+| **K3** | **The Dark Lane** | Scout | Chart the lane that went dark, a segment with no chart | Publish the survey, keep it sealed, or leave with just the folder | The recovered folder has a blank segment designation and Merrow's initials. A separate note names only a roster role | Removed |
 | **K4** | **The Cargo They Want** | Trade run | Armed crews try to take a sealed case wanted by a buyer with a Section seal | Defend it, sell it, or destroy it; the buyer offers "continuity care" | The seal matches the cut mast's old continuity signal | The Claim |
-| **K5** | **The Asking** | (finale) | The Pursuit clock is nearly full. Ariadne gives her first honest "I am not able to say", then asks Marcus whether his old request (to tell him the truth if she found him) still stands. She holds the removal record | Reaffirm the request (learn everything, pay the Pursuit cost), withdraw it (honour what a younger Marcus chose and what Ariadne would rather not carry), or share the decision with Cass and the others | Everything gathered | resolves the pieces |
+| **K5** | **The Asking** | (finale) | Ariadne asks whether Marcus's request still stands | Keep the request sealed or withdraw it. The recovered folder stays separate and the earlier image is Ariadne's decision | Everything gathered | resolves the pieces |
 
 K5 is Ariadne asking, not Marcus finding. The relief is Ariadne answering, not being found; the guilt is stronger because Marcus asked her to do it, so there is a thread of unease under it. Ariadne can decline to show the record and says plainly which kind of "no" it is ("I do not know" or "I am not able to say"). The player never decides, for her, what to do with the image of her "before Marcus": that is her call.
 
 ### Order and flexibility
 
 - **K1 first, K5 last.** K2, K3 and K4 can come in any order, set by which lead the player follows and what they can afford.
-- A keystone not pursued forces itself at its deadline with weaker options.
-- K5 needs at least two of K2 to K4. **Which pieces the player holds** changes K5's options and the ending.
-- The slice uses season policy `hardenFinale`: K2 and K3 are forced by their cycle-3 deadlines, and K5 plays in cycle 4. A full clock weakens K5's options and ending without skipping the middles. This setting applies only to the vertical slice. Full runs always retain `forceFinale`, as does a slice with the policy omitted, to trigger K5 early with whatever evidence the player has.
+- Deadlines force due keystones. In the live slice, the full clock marks only the finale as weak.
+- In the slice K5 requires both middle keystones to be completed. Their evidence can change the finale text. A full clock raises both finale check targets from 8 to 9, with both choices still available.
+- The slice uses season policy `hardenFinale`: K2 and K3 are forced by their cycle-3 deadlines, and K5 plays in cycle 4. The middles keep their deadlines when the clock fills. This setting applies only to the vertical slice. Full runs always retain `forceFinale`, as does a slice with the policy omitted, to trigger K5 early with whatever evidence the player has.
 - In a 20-minute slice: K1, then K2 and K3 in either order, then K5.
 
 ## 7. Branching policy (Medium)
 
 - **Contained forks.** Each scene's fork resolves inside the scene and is recorded as state, not as a separate path.
-- **Pieces and stance decide the ending.** Three pieces (`removed`, `six`, `claim`) plus one stance flag set in K5 (open it, leave it closed, share the decision).
+- **Slice evidence and ending.** K2 and K3 leave evidence that can appear in K5. The keep or withdraw choice selects its ending. The third stance and K4's evidence belong to later design.
 - **Cosmetic reactions are welcome**, but never offer options that all lead to the same result.
 - **Roster for variety, spine for story.** Only keystones carry the mystery.
 
 ## 8. Engineering impact
 
-- **New engine modules** (pure TypeScript, tested): cycle and clock, Pursuit, board builder and selector, keystone scheduler and leads, upkeep, crew assignment, Edge earning.
-- **New data:** `encounters.json`, `keystones.json`, extended `crew.json` (assist, trait, trust) and `ships.json` (tags, upkeep), and complication tables.
-- **Ink:** one knot per encounter and keystone, plus Hub briefs and downtime text. No scheduling logic in ink.
-- **Bridge:** diverts to an encounter's knot with `ChoosePathString`, then returns to the Hub when it ends.
-- **UI:** Board screen (offer cards with cost and risk), Prepare (ship and crew), cycle indicator, Pursuit clock.
-- **Tests:** a simulation plays 1,000 seeded runs and asserts that K5 is always reachable, the board is never empty, no one-off encounter repeats, and keystone deadlines hold.
+[Runtime architecture](ARCHITECTURE.md) documents the implementation. For design changes, keep encounter and keystone metadata in the JSON catalogs, choices and evidence in Ink, and scheduling and numeric rules in the engine. Validate new branches in the story walk and verify any new state at the bridge and browser save boundaries.
 
 ## 9. Production plan (leaner start)
 
 | Milestone | Scope | Authored words | Done when |
 |---|---|---|---|
 | **M0 Grey-box loop** | Hub, board, Prepare, upkeep, Pursuit clock, selector. About 6 stub encounters and 2 stub keystones in placeholder text. | ~2,000 | A run is playable with fake text, and the loop feels right |
-| **M1 20-minute slice** | 4 cycles. Keystones K1, K2, K3, K5. Roster of 6 encounters (Courier, Distress call, Scout, Trade run, Salvage, Standoff: one each, with complications). 2 endings. | ~13,500 | A complete, balanced 20-minute run |
+| **M1 20-minute slice** | 4 cycles. Keystones K1, K2, K3, K5. Roster of 6 encounters (Courier, Distress call, Scout, Trade run, Salvage, Standoff), up to two on the planned route. Two K5 endings and foreclosure. | ~13,500 | A complete, balanced 20-minute run |
 | **M2 30-minute lean** | 6 cycles. Add K4 and about 8 more encounters. 3 endings. | ~25,000 | Complete 30-minute run |
 | **M3 Full roster** | 22 encounters, art, audio, polish | ~34,000 | Replay variety |
 
