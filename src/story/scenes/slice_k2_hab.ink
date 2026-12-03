@@ -1,7 +1,7 @@
 VAR k2_records_saved = false
 VAR k2_people_first = false
 === slice_k2_hab_scene ===
-The traffic hab sits on the dark lane, a squat drum ringed with antennae, and nothing on it answers your hails. # bg:skirmish
+The traffic hab sits on the inner shoal, a squat drum ringed with antennae, and nothing on it answers your ship’s hails. # bg:skirmish
 An unmarked cutter is already on the approach. No transponder, no name, its nose set for the hab’s docking arm.
 Then the traffic counter opens a channel, and a woman’s voice reads as if from a log.
 
@@ -195,7 +195,7 @@ MEVAR
 OSKAV
 UTREL — no match on file
 - else:
-Manifest fragment: header retained. Six identifiers. No entries.
+Manifest fragment: header retained, six entries listed, none recovered.
 }
 The channel from the traffic counter closes on the harbourmaster reading the next lane from her log. # summary
 -> scene_end

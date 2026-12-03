@@ -23,7 +23,7 @@ The ship is running dark. Whoever has been following has closed in, and the cons
 - else:
 The ship is running quiet, and there is still margin on the console for either act.
 }
-A crew member brings the recovered folder up beside the request and leaves the console. The deck plates, quieter since the yard, barely mark the steps.
+A crew member brings the recovered folder up beside the request and leaves the console. The deck plates barely mark the steps.
 The deck hums again. “The request is still on record,” Ariadne says. “I would like to know whether it still stands.” The console offers two acts, and waits.
 -> slice_k5_asking__menu
 === slice_k5_asking__menu ===

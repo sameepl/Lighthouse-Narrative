@@ -74,7 +74,7 @@ Your navigator files the corrected copy under seal, beside the folder, with the 
 ~ k3_published = false
 The survey will not close. Each fix past the buoy argues with the last, and your navigator logs the disagreement rather than choose a side. The console runs cold, and the navigator works it in gloves.
 “Can’t sign that,” the lead says. “Run it again from the calibration buoy when the surges settle. The shift you used is a thousand.”
-There is no private chart and no payment coming. The buoy is still there for a second attempt.
+There is no private chart and no payment coming.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1000)
 ~ note("cost", "Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The tender charges your crew for the unfinished survey.")
