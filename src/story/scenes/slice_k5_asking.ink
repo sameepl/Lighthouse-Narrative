@@ -1,32 +1,36 @@
 VAR k5_request_kept = false
 === slice_k5_asking_scene ===
-[STUB] The console aboard the ship holds the recovered records beside a request that is still on file. The deck hums for a breath before Ariadne speaks. “I am not able to say.” Her voice stops there. The request’s words remain visible, without an account of what was removed or a direction about what should happen next. # bg:pawn
-[STUB] Request on record: remove memories, to protect the others.
-[STUB] Removal record: second removal; initials retained in the recovered folder.
+The console holds one file open. Beyond the viewport, nothing moves. The deck hums for a breath, and then Ariadne’s voice comes through the grilles.
+
+“The removal record is in front of you. What it covers, I am not able to say. That is not a gap in what I hold, and I would rather you knew which kind it is.” # bg:pawn
+Request on record: remove memories, to protect the others.
+Recovered folder: second removal, signed H.M.
 { k2_records_saved:
-[STUB] Manifest held: six bare identifiers, one marked no match on file.
+Manifest held: six bare identifiers, one marked no match on file.
 - else:
-[STUB] Manifest fragment held: header retained; six identifiers, entries missing.
+Manifest fragment held: header retained; six identifiers, entries missing.
 }
 { k2_people_first:
-[STUB] Hab registry: residents given priority in the ferry attempt.
+Hab registry: residents given priority in the ferry attempt.
 }
 { k3_published:
-[STUB] Registry filing: a chart note of the position was published.
+Registry filing: a chart note of the position was published.
 }
-[STUB] The console also shows a flat registry line: an earlier image of her, held elsewhere. “The decision about that image is mine,” Ariadne says. The image line is separate from the removal request. Neither the folder nor the manifest supplies an answer on her behalf. Beside the request, the console offers two acts: keep the record on file and sealed, or strike the request from the file. Ariadne waits without selecting either.
+One more line sits below the rest, in the same flat registry type: an earlier image of her, held elsewhere.
+“That line is mine,” Ariadne says. “What happens to it is my call. It is not part of what I am asking.”
 { pursuit_full():
-[STUB] The pursuit has closed in. The console connection is harder to settle now; either instruction is still available.
+The ship is running dark. Whoever has been following has closed in, and the console works on a narrow margin now. Both acts on it are still open.
 - else:
-[STUB] There is time to settle the console connection. Either instruction is available.
+The ship is running quiet, and there is still margin on the console for either act.
 }
-[STUB] A crew member lays the survey folder beside the manifest copy. The kept and struck instructions each have a space for a settlement. “Does the request to remove memories, to protect the others, still stand?” Ariadne asks. The console waits for an acknowledgement.
+A crew member brings the recovered folder up beside the request and leaves the console. The deck plates, quieter since the yard, barely mark the steps.
+The deck hums again. “The request is still on record,” Ariadne says. “I would like to know whether it still stands.” The console offers two acts, and waits.
 -> slice_k5_asking__menu
 === slice_k5_asking__menu ===
-+ [\[STUB\] Reaffirm: keep the request on file and sealed #hint:\[STUB\] Electronics / Mechanic]
++ [Keep the request on file, sealed #hint:Electronics / Mechanic]
     ~ k5_request_kept = true
     -> slice_k5_asking__keep_check
-+ [\[STUB\] Withdraw: strike the request from the file #hint:\[STUB\] Electronics / Recon]
++ [Strike the request from the file #hint:Electronics / Recon]
     ~ k5_request_kept = false
     -> slice_k5_asking__withdraw_check
 === slice_k5_asking__keep_check ===
@@ -43,69 +47,69 @@ VAR k5_request_kept = false
 }
 === slice_k5_asking__keep_clean ===
 { pursuit_full():
-[STUB] The connection closes under the pursuit’s pressure. The crew has less time to carry the settlement onward.
+The confirmation goes through on the first pass, with no margin left over.
 - else:
-[STUB] The connection holds long enough for the settlement to be read back.
+The confirmation goes through on the first pass.
 }
-[STUB] The console confirms that the request stays on file and sealed. A thousand credits return to your ship’s account from the unused connection reserve. Ariadne reads the confirmation without adding an account of what it covers. The crew carries a paid balance and a sealed line onward; keeping the request has preserved that line’s boundary rather than resolved what lies behind it.
+The console marks the request as kept, and the record closes behind a sealed line. The reserve held against the filing comes back: a thousand credits to the ship’s account. “Kept and sealed,” Ariadne says. “I will go on holding it.” The hum, once. “I notice that I am relieved. I am not certain I am entitled to be.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1000)
-~ note("gain", "[STUB] Scheduled: Credits +1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The connection reserve refunds your crew; a record stays sealed.")
+~ note("gain", "Scheduled: Credits +1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The filing reserve comes back; a record is kept and a sealed line stays shut.")
 -> slice_k5_asking__ending
 === slice_k5_asking__keep_cost ===
 { pursuit_full():
-[STUB] The connection closes under the pursuit’s pressure. The crew has less time to carry the settlement onward.
+The first confirmation fails against the narrow margin and has to be sent again, slower.
 - else:
-[STUB] The connection holds long enough for the settlement to be read back.
+The first confirmation comes back refused for a missing field and has to be sent again.
 }
-[STUB] The request stays on file and sealed after the console requires another connection settlement. A five-hundred-credit charge is entered against your ship’s account. Ariadne reads the kept instruction back from the display, then leaves the sealed line closed. Your crew carries both the charge and the kept record onward. The charge accompanies the settled instruction; it buys no explanation of the memories named in it.
+The second pass holds. The request stays on file and sealed, and five hundred credits go from the ship’s account to cover the refiling. Ariadne reads the kept line back once, word for word, and leaves the sealed one closed. “It is on record again,” she says. “I would have preferred it cost less than it did.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -500)
-~ note("cost", "[STUB] Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The console bills your crew for the connection; the record stays sealed.")
+~ note("cost", "Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The refiling is billed; the record stays sealed.")
 -> slice_k5_asking__ending
 === slice_k5_asking__keep_fail ===
 { pursuit_full():
-[STUB] The connection closes under the pursuit’s pressure. The crew has less time to carry the settlement onward.
+The ship stays dark throughout, and the console has to work blind. The filing stalls, restarts, stalls again.
 - else:
-[STUB] The connection holds long enough for the settlement to be read back.
+The console stalls halfway through the filing, and the restart takes most of a watch.
 }
-[STUB] The console cannot settle the kept request cleanly. It retains the instruction on file and charges your ship a thousand credits for the connection already used. Ariadne identifies the sealed line without opening it. Your crew carries a kept record and a connection charge onward, with time lost to a connection that could not finish its work. The choice stands; its cost has not answered the record.
+When it clears, the request is still on file and sealed, but every half-finished attempt has been billed: a thousand credits off the ship’s account, and the time with them. Ariadne enters the sealed line among what the ship carries now. “The request stands,” she says. “So does everything it was meant to keep shut. I cannot make that lighter.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1000)
-~ note("cost", "[STUB] Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Your crew carries the connection charge and the sealed record onward.")
+~ note("cost", "Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Your crew carries a sealed line, a kept record and the time lost onward.")
 -> slice_k5_asking__ending
 === slice_k5_asking__withdraw_clean ===
 { pursuit_full():
-[STUB] The connection closes under the pursuit’s pressure. The crew has less time to carry the settlement onward.
+The strike clears on the first pass, before the margin closes.
 - else:
-[STUB] The connection holds long enough for the settlement to be read back.
+The strike clears on the first pass, without a query.
 }
-[STUB] The console strikes the request from the file and returns fifteen hundred credits from the unused connection reserve to your ship’s account. Ariadne reads the struck instruction once. She does not replace it with an account of what was removed. Your crew carries the refunded balance onward, and a record has been let go. The place it occupied on the display is now empty.
+The request goes grey, then goes. Where it stood, the file shows one struck record and nothing in its place. The reserve held against it comes back: fifteen hundred credits to the ship’s account. “Withdrawn,” Ariadne says. “I held that request. I notice I am lighter without it, and I would like that recorded as a fact, not a verdict.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1500)
-~ note("gain", "[STUB] Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The connection reserve refunds your crew; a record is struck.")
+~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The filing reserve comes back; a record is struck.")
 -> slice_k5_asking__ending
 === slice_k5_asking__withdraw_cost ===
 { pursuit_full():
-[STUB] The connection closes under the pursuit’s pressure. The crew has less time to carry the settlement onward.
+The strike is refused twice on the narrow margin before it clears.
 - else:
-[STUB] The connection holds long enough for the settlement to be read back.
+The strike is refused once, for want of a second confirmation, before it clears.
 }
-[STUB] The console strikes the request after another connection settlement. Your ship is billed a thousand credits for that work. Ariadne reads the struck instruction from the confirmation, without making it into a new account of the past. Your crew carries the charge onward, along with a record let go rather than kept. The removal request no longer occupies its line; the charge does not put it back.
+A thousand credits go from the ship’s account to cover the work. The request is struck, and the line it held stays empty. Ariadne lets the silence run a moment longer than she usually does. “Striking it spends some of the trust it was built on,” she says. “I would rather say so than leave it unsaid.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1000)
-~ note("cost", "[STUB] Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The console bills your crew for the connection; the request is struck.")
+~ note("cost", "Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The extra confirmations are billed; a record is struck, and some trust with it.")
 -> slice_k5_asking__ending
 === slice_k5_asking__withdraw_fail ===
 { pursuit_full():
-[STUB] The connection closes under the pursuit’s pressure. The crew has less time to carry the settlement onward.
+Running dark, the console loses the entry mid-strike and has to rebuild it by hand, field by field.
 - else:
-[STUB] The connection holds long enough for the settlement to be read back.
+The console loses its place mid-strike and has to rebuild the entry by hand.
 }
-[STUB] The console cannot settle the withdrawal cleanly, but the request is struck from the file. Your ship is billed five hundred credits for the connection already used. Ariadne identifies the changed line and supplies no explanation to fill it. Your crew carries the charge and the time lost onward. A record has been let go, and the incomplete settlement does not undo that choice.
+It takes the rest of the watch. The request is struck in the end, but the file shows the failed strikes first, and five hundred credits are billed for the attempts. Ariadne reads the line as it now stands: struck, with the errors beneath it. “The request is withdrawn,” she says. “The record of how is not tidy. I am leaving it as it is.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -500)
-~ note("cost", "[STUB] Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Your crew carries the charge and the struck record onward.")
+~ note("cost", "Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Your crew carries a struck record, the time lost and the trust it cost onward.")
 -> slice_k5_asking__ending
 === slice_k5_asking__ending ===
 { k5_request_kept:
@@ -114,8 +118,8 @@ VAR k5_request_kept = false
     -> slice_k5_asking__end_open
 }
 === slice_k5_asking__end_closed ===
-[STUB] The confirmation leaves the record sealed. “The request remains on file,” Ariadne says. The console carries the charge or refund beside that kept line; the viewport supplies no answer to it. # bg:end_closed # summary
+The file closes on the kept request. The viewport shows the same dark it showed before. Under the sealed line, the registry line about the earlier image sits where it was; that one is still hers. # bg:end_closed # summary
 -> scene_end
 === slice_k5_asking__end_open ===
-[STUB] The confirmation leaves the request struck. “The request is withdrawn,” Ariadne says. The console carries the charge or refund beside the changed line; the earlier image remains her decision. # bg:end_open # summary
+The file stays open on an empty line. The viewport shows the same dark it showed before. Under it, the registry line about the earlier image has not moved; what she does with it is hers. # bg:end_open # summary
 -> scene_end
