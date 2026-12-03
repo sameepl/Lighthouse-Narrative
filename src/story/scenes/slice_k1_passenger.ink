@@ -65,7 +65,7 @@ The transfer clerk is sent to the gate officer’s desk for a custody review, th
 -> slice_k1_passenger__after
 === slice_k1_passenger__a2_clean ===
 Your pilot has the ship off the berth while the gate officer is still holding the writ up against the booking. The transfer clerk rides the whole leg with the file case on their knees and says nothing until the relief hab answers the hail.
-Its receiving crew log the arrival, and log your ship by name for bringing the passenger through. Behind you, the gate shows a departure with no release, and the writ clerk keeps an empty gate copy. The fast hull scanned that berth once. It will know which ship left it.
+Its receiving crew log the arrival, and log your ship by name for bringing the passenger through. Behind your ship, the gate shows a departure with no release, and the writ clerk keeps an empty gate copy. The fast hull scanned that berth once. It will know which ship left it.
 ~ temp before_renown = res("Renown")
 ~ temp before_pursuit = res("Pursuit")
 ~ add("Renown", 1)
