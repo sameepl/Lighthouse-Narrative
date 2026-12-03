@@ -1,7 +1,7 @@
 VAR k2_records_saved = false
 VAR k2_people_first = false
 === slice_k2_hab_scene ===
-The traffic hab sits on the dark lane, a squat drum ringed with antennae, and nothing on it answers your hails. # bg:skirmish
+The traffic hab sits on the inner shoal, a squat drum ringed with antennae, and nothing on it answers your ship’s hails. # bg:skirmish
 An unmarked cutter is already on the approach. No transponder, no name, its nose set for the hab’s docking arm.
 Then the traffic counter opens a channel, and a woman’s voice reads as if from a log.
 
@@ -135,10 +135,10 @@ The lane your crew tries to seal will not hold. Its seal reads good, then not, t
 ~ k2_people_first = false
 ~ k2_records_saved = true
 Your engineer opens the core housing under the counter and brings the ledger and manifest out whole, a moment before the connection fails.
-The harbourmaster signs fifteen hundred in stores over to your ship. “The council voted that the hab’s record should outlive the hab,” she says, her palm flat on the ledger. Behind the sealed lanes, the residents wait on her ferry, and on her alone.
+The harbourmaster signs fifteen hundred in stores over to your ship. “I’ll log what left with you and who’s still waiting,” she says, her palm flat on the ledger. Behind the sealed lanes, the residents wait on her ferry, and on her alone.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1500)
-~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Council-voted hab stores, for carrying the record out, booked to your ship at their value.")
+~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Hab stores, for carrying the record out, booked to your ship at their value.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r1_cost ===
 ~ k2_people_first = false
@@ -195,7 +195,7 @@ MEVAR
 OSKAV
 UTREL — no match on file
 - else:
-Manifest fragment: header retained. Six identifiers. No entries.
+Manifest fragment: header retained, six entries listed, none recovered.
 }
 The channel from the traffic counter closes on the harbourmaster reading the next lane from her log. # summary
 -> scene_end
