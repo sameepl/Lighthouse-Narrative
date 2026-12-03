@@ -44,7 +44,7 @@ The second filing is stamped. The position is public now, your ship’s name bes
 === slice_k3_lane__a0_fail ===
 ~ k3_published = false
 The registry desk rejects the chart note as incomplete. The rejection is stamped and dated, and it carries your ship’s name. A refused filing sits on the board as plainly as an accepted one.
-“Your fixes drift past the buoy,” the lead says, half of it lost under the hiss. “Take a fresh one off the next buoy and file again. I’m billing the wasted shift. Five hundred.”
+“Your fixes drift past the buoy,” the lead says, half of it lost under the hiss. “A fresh fix off the next buoy might hold on a later pass. I’m billing the wasted shift. Five hundred.”
 No position goes public. The attempt stays on record.
 ~ temp before_credits = res("Credits")
 ~ temp before_pursuit = res("Pursuit")
@@ -73,8 +73,8 @@ Your navigator files the corrected copy under seal, beside the folder, with the 
 === slice_k3_lane__a1_fail ===
 ~ k3_published = false
 The survey will not close. Each fix past the buoy argues with the last, and your navigator logs the disagreement rather than choose a side. The console runs cold, and the navigator works it in gloves.
-“Can’t sign that,” the lead says. “Run it again from the calibration buoy when the surges settle. The shift you used is a thousand.”
-There is no private chart and no payment coming. The buoy is still there for a second attempt.
+“Can’t sign that,” the lead says. “The next survey will have to start at the calibration buoy, once the surges settle. The shift you used is a thousand.”
+There is no private chart and no payment coming. The buoy stays on the board for the next survey.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1000)
 ~ note("cost", "Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The tender charges your crew for the unfinished survey.")

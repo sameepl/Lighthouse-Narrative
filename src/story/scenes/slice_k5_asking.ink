@@ -1,8 +1,8 @@
 VAR k5_request_kept = false
 === slice_k5_asking_scene ===
-The console holds one file open. Beyond the viewport, nothing moves. The deck hums for a breath, and then Ariadne’s voice comes through the grilles.
+The console shows the request Ariadne holds. Beyond the viewport, nothing moves. The deck hums for a breath, and then Ariadne’s voice comes through the grilles.
 
-“The removal record is in front of you. What it covers, I am not able to say. That is not a gap in what I hold, and I would rather you knew which kind it is.” # bg:pawn
+“This is the request you made to me. What the removal covers, I am not able to say. That is not a gap in what I hold, and I would rather you knew which kind it is.” # bg:pawn
 Request on record: remove memories, to protect the others.
 Recovered folder: second removal, signed H.M.
 { k2_records_saved:
@@ -23,8 +23,8 @@ The ship is running dark. Whoever has been following has closed in, and the cons
 - else:
 The ship is running quiet, and there is still margin on the console for either act.
 }
-A crew member brings the recovered folder up beside the request and leaves the console. The deck plates, quieter since the yard, barely mark the steps.
-The deck hums again. “The request is still on record,” Ariadne says. “I would like to know whether it still stands.” The console offers two acts, and waits.
+A crew member opens the recovered folder in a separate pane, then steps away. The deck plates, quieter since the yard, barely mark the steps.
+The deck hums again. “I would like to know whether your request still stands,” Ariadne says. “That is the line you can change. The recovered folder will stay as it is.” The console offers two acts, and waits.
 -> slice_k5_asking__menu
 === slice_k5_asking__menu ===
 + [Keep the request on file, sealed #hint:Electronics / Mechanic]
@@ -84,7 +84,7 @@ The strike clears on the first pass, before the margin closes.
 - else:
 The strike clears on the first pass, without a query.
 }
-The request goes grey, then goes. Where it stood, the file shows one struck record and nothing in its place. The reserve held against it comes back: fifteen hundred credits to the ship’s account. “Withdrawn,” Ariadne says. “I held that request. I notice I am lighter without it, and I would like that recorded as a fact, not a verdict.”
+The request goes grey, then goes. Where it stood, the file shows one struck entry. Beside it, the recovered folder is still open. The reserve held against it comes back: fifteen hundred credits to the ship’s account. “Withdrawn,” Ariadne says. “I held that request. I notice I am lighter without it, and I would like that recorded as a fact, not a verdict.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1500)
 ~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The filing reserve comes back; a record is struck.")

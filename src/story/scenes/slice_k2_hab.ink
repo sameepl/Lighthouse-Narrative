@@ -135,7 +135,7 @@ The lane your crew tries to seal will not hold. Its seal reads good, then not, t
 ~ k2_people_first = false
 ~ k2_records_saved = true
 Your engineer opens the core housing under the counter and brings the ledger and manifest out whole, a moment before the connection fails.
-The harbourmaster signs fifteen hundred in stores over to your ship. “The council voted that the hab’s record should outlive the hab,” she says, her palm flat on the ledger. Behind the sealed lanes, the residents wait on her ferry, and on her alone.
+The harbourmaster signs fifteen hundred in stores over to your ship. “I’ll log what left with you and who’s still waiting,” she says, her palm flat on the ledger. Behind the sealed lanes, the residents wait on her ferry, and on her alone.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1500)
 ~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Council-voted hab stores, for carrying the record out, booked to your ship at their value.")

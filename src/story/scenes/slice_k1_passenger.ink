@@ -3,7 +3,7 @@ The berth lights hum down the long cold bay. It is the thin hour, the dock lamps
 The booking is a plain courier run: one passenger, no cargo, out to a relief hab on the lane. The passenger is a transfer clerk with a file case held flat against the chest, who has asked twice already whether the hab keeps a stamp of its own.
 At the berth office, the writ clerk lays a creditor’s collection writ across the booking and smooths it flat.
 
-“Collection writ, against the passage on line two. Custody to the creditor, or cause to let the booking stand.” The clerk looks past your crew to the queue. “Next.” Nobody in the queue moves.
+“The writ stops the passage on line two. Leave the passenger in my custody and I’ll settle the booking with your ship. If you mean to carry them to the hab, show me why I should lift the hold.” The clerk looks past your crew to the queue. “Next.” Nobody in the queue moves.
 The gate officer keeps one hand on the closed gate. The Compact is watching this gate. Beyond the gate, a fast unmarked hull crosses the berth, scans it once, and leaves. Nothing on the booking says why it came.
 A crew member sets the ship’s register on the terminal to confirm the carrier. The screen takes it, holds a moment, and prints a line against one of the passes. It does not show whose.
 Survey Service personnel authorisation, not revoked, one prior access.
@@ -40,15 +40,15 @@ The transfer clerk takes the unsigned copy and goes, file case under one arm, wi
 ~ note("cost", "Scheduled: Strain +1. Applied: " + "Strain " + (res("Strain") - before_strain) + ". The gate officer files a complaint against your crew.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__a1_clean ===
-A crew member checks the custody copy against the booking, line by line, before it crosses the desk. The writ clerk signs for the passenger and posts fifteen hundred credits to your ship’s account for a clean transfer.
-The transfer clerk reads the custody stamp and finds it correct. “Thank you. It is properly done.” Then they go through the gate with the writ.
+A crew member checks the custody copy against the booking, line by line, before it crosses the desk. The writ clerk signs for the passenger on the creditor’s behalf. The clerk closes the booking and posts a settlement of fifteen hundred credits to your ship’s account.
+The transfer clerk reads the custody stamp and finds it correct. “Thank you. It is properly done.” Then they follow the writ clerk through the gate with the file case.
 The gate officer hands back your cleared copy. The payment is on it. The passenger is not.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1500)
-~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The writ clerk pays your crew for the transfer.")
+~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The writ clerk pays your crew to settle the booking.")
 -> slice_k1_passenger__after
 === slice_k1_passenger__a1_cost ===
-The writ clerk signs for the passenger, then flags the booking: the handover came late and loosely, and the clerk writes down both. “Five hundred for the transfer, line nine. The rest is held in dispute.”
+The writ clerk signs for the passenger, then flags the booking: the handover came late and loosely, and the clerk writes down both. “Five hundred toward the booking, line nine. The rest is held in dispute.”
 The transfer clerk waits for the stamp, gets it, and follows the creditor’s copy past the gate without a word. The gate officer attaches the dispute to your crew’s Compact record and initials it. Your crew keeps five hundred credits and a complaint that travels with the ship. The gangway is empty.
 ~ temp before_credits = res("Credits")
 ~ temp before_strain = res("Strain")
