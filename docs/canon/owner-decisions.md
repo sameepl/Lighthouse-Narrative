@@ -70,3 +70,10 @@ For the M0 stub scenes (issue #10): stubs may carry small **placeholder effects*
 
 The M1 slice does **not** sit after S4E6. The planner's S4E6 addendum (`characters/zawadi.md`, `locations/listening-house.md`) stays filed and **held**: do not use it in any scene, brief or voice file for the slice. It can be revisited for a later milestone.
 
+
+## 11. Keystone prose decisions (2026-12-02) `[OWNER]`
+
+- **Fenrir Gap sensory details approved** for the slice scene K3 (`docs/canon/locations/fenrir-gap.md`): a hiss on every band, cold, and flickering readouts. They appear as evidence only: no cause is given and no one is shown as responsible. The approval covers K3 and this location; it does not approve the relay or dark-stretch smell placeholders, which stay `[NEW]` until the owner says otherwise.
+- **K2 manifest identifiers:** the six bare strings shown in the manifest block are invented placeholders, checked for real-word and name collisions on 2026-12-02. The set is NAREL, VOSUM, ELTAR, MEVAR, OSKAV and UTREL (UTREL is the entry with no match on file). They are not canon about any person.
+- **Model routing for prose:** Opus drafts narrative; Sonnet applies edits; rewrites return to Opus (`docs/AGENT_WORKFLOW.md`, "Model routing").
+- **Keystone prose is written and read by the owner before merge:** one PR per keystone (K1 to K3 and K5), each read in full by the owner.
