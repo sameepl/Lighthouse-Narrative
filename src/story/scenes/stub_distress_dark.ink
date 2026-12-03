@@ -30,7 +30,7 @@
 -> stub_distress_dark__after
 
 === stub_distress_dark__a2_clean ===
-[STUB] Behind the false call sits a slab that wakes, fires its stock reply once more, and goes quiet as your crew cuts the feed. Nothing answers from the dark. The keepers send fifteen hundred credits across for a false emitter cleared without a shot. Then the captain has the dead slab winched onto the tender's deck and lashed down for the keepers' log.
+[STUB] Behind the false call sits an emitter slab that wakes, fires its stock reply once more, and goes quiet as your crew cuts the feed. Nothing answers from the dark. The keepers send fifteen hundred credits across for a false emitter cleared without a shot. Then the captain has the dead slab winched onto the tender's deck and lashed down for the keepers' log.
 ~ add("Credits", 1500)
 ~ note("gain", "[STUB] Credits +1,500")
 -> stub_distress_dark__after

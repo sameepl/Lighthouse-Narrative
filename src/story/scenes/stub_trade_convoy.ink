@@ -24,7 +24,7 @@
 -> stub_trade_convoy__after
 
 === stub_trade_convoy__a1_fail ===
-[STUB] Beacon carriers hiss across every channel, and the rear hauler drifts out of formation before anyone hears her call. The other three scatter to look for her. For hours your crew hails a hull that will not answer, sweeping the wreck field until she wanders back into sight. No one goes on. The four pilots agree to regroup at the third marker and start a fresh count there.
+[STUB] Beacon carriers hiss across every channel, and the rear hauler drifts out of formation before anyone hears her call. The other three scatter to look for her. For hours your crew hails a hull that will not answer, sweeping the wreck field until she wanders back into sight. A Compact traffic officer takes the report by radio and logs the delay against your crew. The four pilots agree to regroup at the third marker and start a fresh count.
 ~ add("Strain", 1)
 ~ note("cost", "[STUB] Strain +1")
 -> stub_trade_convoy__after
@@ -49,7 +49,7 @@
 -> stub_trade_convoy__after
 
 === stub_trade_convoy__a3_clean ===
-[STUB] Overlapping old voices loop from the wreck beacons, and through them each hauler gives its agreed challenge words in turn. Four answers match. From there the string's lead takes the call-and-answer onto his own board. Your crew stands down from the listening watch. The seals pass the marker without another hail.
+[STUB] Overlapping old voices loop from the wreck beacons, and through them each hauler gives its agreed challenge words in turn. Four answers match. From there the string's lead takes the call-and-answer onto his own board. Your crew stands down from the listening watch. As the seals pass the marker, an officer radios from the desk to say who kept the string together. Your ship goes in the Compact log.
 ~ add("Strain", -1)
 ~ note("gain", "[STUB] Strain -1")
 -> stub_trade_convoy__after
@@ -61,7 +61,7 @@
 -> stub_trade_convoy__after
 
 === stub_trade_convoy__a3_fail ===
-[STUB] Two pilots give conflicting challenge words, and the lead hauler cuts the shared channel before either will repeat them. When it opens again, three voices blame your ship for the mix-up. They want it out of the line. No hauler moves. The hab traffic desk comes on its private line and reads new words to each pilot, one hull at a time, while your ship waits outside the string.
+[STUB] Two pilots give conflicting challenge words, and the lead hauler cuts the shared channel before either will repeat them. When it opens again, three voices blame your ship for the mix-up. They want it out of the line. Their complaint goes by radio to the Compact. The hab traffic desk reads new words to each pilot on a private line while your ship waits outside the string.
 ~ add("Strain", 1)
 ~ note("cost", "[STUB] Strain +1")
 -> stub_trade_convoy__after

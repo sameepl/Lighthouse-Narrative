@@ -24,7 +24,7 @@
 -> stub_salvage_lamp__after
 
 === stub_salvage_lamp__a1_fail ===
-[STUB] The line doubles around the arm, and the loose light swings beyond the net before its loop breaks off. A snarl stays behind. The keeper takes five hundred credits from your crew, marking the lost loop against your hull; she points to the third marker, where a keeper can attempt another recovery at the next tender round.
+[STUB] The line doubles around the arm, and the loose light swings beyond the net before its loop breaks off. A snarl stays behind. The keeper takes five hundred credits from your crew, marking the lost loop against your hull; she sends your crew back to the third marker to clear the snarl and ready the line for the next tender round.
 ~ add("Credits", -500)
 ~ note("cost", "[STUB] Credits -500")
 -> stub_salvage_lamp__after
@@ -36,13 +36,13 @@
 -> stub_salvage_lamp__after
 
 === stub_salvage_lamp__a2_cost ===
-[STUB] A severed strand curls away, and the basket catches the lamp with its loop still breathing. She exhales at last. Then she measures the gap: the cutter passed within a hand of a lit kept lamp, close enough to count as a hand on it under the tender's rule. She enters the breach in the lamp log and charges your crew five hundred credits for it before drawing the lamp inside.
+[STUB] A severed strand curls away, and the basket catches the lamp with its loop still breathing. She exhales at last. She points at the gap the cutter left, scarcely a hand wide. She logs the close pass and charges your crew five hundred credits before drawing the lamp inside.
 ~ add("Credits", -500)
 ~ note("cost", "[STUB] Credits -500")
 -> stub_salvage_lamp__after
 
 === stub_salvage_lamp__a2_fail ===
-[STUB] The carrier tears through its mounting, leaving the lamp swinging outside the basket and beyond the tender's arm. Its ruined end strikes the rail. Your crew pays the tender one thousand credits for the damaged carrier; the keeper offers her own hand to cut the lamp free when it swings back past the third marker.
+[STUB] The carrier tears through its mounting, leaving the lamp swinging outside the basket and beyond the tender's arm. Its ruined end strikes the rail. Your crew pays the tender one thousand credits for the damaged carrier; the keeper asks for a fresh carrier at the tender before she can bring the lamp inside.
 ~ add("Credits", -1000)
 ~ note("cost", "[STUB] Credits -1,000")
 -> stub_salvage_lamp__after
@@ -60,7 +60,7 @@
 -> stub_salvage_lamp__after
 
 === stub_salvage_lamp__a3_fail ===
-[STUB] Her blade arrives after the attachment snaps tight, throwing the lamp beyond her reach and leaving an empty hook aboard. She lowers her arm. A five-hundred-credit fee passes from your crew to the tender because her hand was late; she offers a second cutting attempt from the tender's arm on the next round.
+[STUB] Her blade arrives after the attachment snaps tight, throwing the lamp beyond her reach and leaving an empty hook aboard. She lowers her arm. A five-hundred-credit fee passes from your crew to the tender because her hand was late; she asks your crew to hail the next tender, with the lamp's last bearing and a warning to keep hands clear.
 ~ add("Credits", -500)
 ~ note("cost", "[STUB] Credits -500")
 -> stub_salvage_lamp__after
