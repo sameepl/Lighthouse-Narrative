@@ -1,179 +1,201 @@
 VAR k2_records_saved = false
 VAR k2_people_first = false
 === slice_k2_hab_scene ===
-[STUB] Nothing answers from the traffic hab. An unmarked cutter is closing on its docking arm, carrying a crew that has come to strip the failing hab. Your ship reaches the lane before it docks. The harbourmaster’s traffic counter answers at last: her ledger records the sale of lane recordings to pay for air seals. She needs the cutter kept outside long enough to open a route in. # bg:skirmish
-[STUB] The harbourmaster relays the council’s vote authorizing rescue stores and access to the decks. She can commit that support while your ship keeps the cutter outside.
+The traffic hab sits on the dark lane, a squat drum ringed with antennae, and nothing on it answers your hails. # bg:skirmish
+An unmarked cutter is already on the approach. No transponder, no name, its nose set for the hab’s docking arm.
+Then the traffic counter opens a channel, and a woman’s voice reads as if from a log.
+
+“Captain. Our air seals are failing. We sold the lane recordings to pay for them, and they are failing anyway. There is no cash left aboard. What our people cannot carry off, the council has voted to whoever comes in clean: stores and decks. Keep that one off my arm and I will open you a route.”
 -> slice_k2_hab__intercept
 === slice_k2_hab__intercept ===
-+ [\[STUB\] Run the cutter down #hint:\[STUB\] Pilot / Astrogation]
++ [Run the cutter down #hint:Pilot / Astrogation]
     -> roll("Pilot,Astrogation", 8, "", -> slice_k2_hab__i0_clean, -> slice_k2_hab__i0_cost, -> slice_k2_hab__i0_fail)
-+ [\[STUB\] Open fire to drive it off #hint:\[STUB\] Gunnery / Tactics; Pursuit +1 on any outcome]
++ [Open fire to drive it off #hint:Gunnery / Tactics; Pursuit +1 on any outcome]
     -> roll("Gunnery,Tactics", 8, "", -> slice_k2_hab__i1_clean, -> slice_k2_hab__i1_cost, -> slice_k2_hab__i1_fail)
-+ [\[STUB\] Jam its sensors and talk it off #hint:\[STUB\] Electronics / Diplomat]
++ [Jam its sensors and talk it off #hint:Electronics / Diplomat]
     -> roll("Electronics,Diplomat", 8, "", -> slice_k2_hab__i2_clean, -> slice_k2_hab__i2_cost, -> slice_k2_hab__i2_fail)
 === slice_k2_hab__i0_clean ===
-[STUB] Your pilot closes the distance before the cutter can hold the docking arm. It turns away, leaving the approach to your ship. The harbourmaster transfers fifteen hundred credits from the hab’s account to your crew for keeping the arm clear. The lanes remain unsealed; the rescue can begin while the cutter is still moving away, rather than with its crew already at the outer lock.
+Your pilot lays the ship down the lane straight at the cutter’s nose and does not turn. The cutter does. It slides off the approach until it is a shape among the far antennae.
+“Logged,” the harbourmaster says. “The council pays for a clear arm in stores: fifteen hundred’s worth. I was told not to haggle.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1500)
-~ note("gain", "[STUB] Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster settles with your crew.")
+~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Council-voted hab stores, for a clear docking arm, booked to your ship at their value.")
 -> slice_k2_hab__arrival_clean
 === slice_k2_hab__i0_cost ===
-[STUB] The cutter breaks off when your pilot presses it away from the hab. Its turn leaves your ship needing a repair that the harbourmaster can supply only from the hab’s dwindling stores. She bills your crew a thousand credits for the replacement. The docking arm is damaged, and the rescued time is shorter than it looked from the lane, but the cutter is outside.
+The cutter breaks late. Your pilot holds the line a breath too long, and your ship’s flank takes the end of the docking arm on the way past. Plating buckles. The arm bends with it.
+The harbourmaster reads the damage off her board without comment, then names the price. “Plating from our stores, a thousand. The council will want it in writing. The arm will still take you, at a slant.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1000)
-~ note("cost", "[STUB] Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster settles with your crew.")
+~ note("cost", "Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Hull plating from the hab’s stores, after the docking arm took your flank.")
 -> slice_k2_hab__arrival_cost
 === slice_k2_hab__i0_fail ===
-[STUB] The cutter turns across your pilot’s approach and reaches the docking arm first. The harbourmaster gives your crew a route through the hab traffic counter while the cutter’s crew enters the outer lock. She bills your ship five hundred credits for the extra docking support. The intercept is lost; the hab still has a way in, and the rescue must start there.
+The cutter turns tighter than your pilot judged and is on the docking arm before your ship can close. Its lock seals to the hab’s.
+The harbourmaster does not raise her voice. “They are at my outer lock. There is a service berth on the far side of the drum, off the traffic counter. Five hundred for the berth hands to bring you in. Come quickly.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -500)
-~ note("cost", "[STUB] Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster settles with your crew.")
+~ note("cost", "Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The hab’s berth hands bring your ship in by the service berth.")
 -> slice_k2_hab__arrival_fail
 === slice_k2_hab__i1_clean ===
-[STUB] Your gunner’s short exchange drives the cutter off before it can take the docking arm. The harbourmaster names your ship over the hab channel as the crew that kept the approach clear. The lane is open, but so is the record of your fire. Other listeners have a ship to look for now, and the hab has heard exactly what held the cutter outside.
+Your gunner puts two shots across the cutter’s bow and a third close enough to mean it. The cutter turns off the approach and runs for the lane.
+On the hab channel the harbourmaster enters your ship into the log by name, aloud, for her watch to hear. Anyone listening on the lane hears it too. Shots carry further than a hab’s antennae, and someone out there now knows which ship fired them.
 ~ temp before_renown = res("Renown")
 ~ temp before_pursuit = res("Pursuit")
 ~ add("Renown", 1)
 ~ add("Pursuit", 1)
-~ note("cost", "[STUB] Scheduled: Renown +1, Pursuit +1. Applied: " + "Renown " + (res("Renown") - before_renown) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". The harbourmaster settles with your crew; gunfire exposes your ship.")
+~ note("cost", "Scheduled: Renown +1, Pursuit +1. Applied: " + "Renown " + (res("Renown") - before_renown) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". The hab logs your ship by name; the shots were heard down the lane.")
 -> slice_k2_hab__arrival_clean
 === slice_k2_hab__i1_cost ===
-[STUB] The cutter breaks away under your gunner’s fire, leaving a damaged docking arm between your ship and the hab. The harbourmaster can still receive the rescue party against a fifteen-hundred-credit charge for the immediate repair. Your ship’s account shows the charge. The exchange has bought an approach and left an unmistakable trail for anyone following the shots.
+The exchange is short and untidy. The cutter breaks off under fire, but a round from one side or the other takes the end of the docking arm, and the clamp there goes dark.
+The harbourmaster logs it in a voice gone very careful. “Fifteen hundred to make that arm hold a ship again. The council cannot carry it this cycle, Captain.” Down the lane, the shots are on every open receiver.
 ~ temp before_credits = res("Credits")
 ~ temp before_pursuit = res("Pursuit")
 ~ add("Credits", -1500)
 ~ add("Pursuit", 1)
-~ note("cost", "[STUB] Scheduled: Credits -1,500, Pursuit +1. Applied: " + "Credits " + (res("Credits") - before_credits) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". The harbourmaster settles with your crew; gunfire exposes your ship.")
+~ note("cost", "Scheduled: Credits -1,500, Pursuit +1. Applied: " + "Credits " + (res("Credits") - before_credits) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". You pay to repair the docking arm; the shots were heard down the lane.")
 -> slice_k2_hab__arrival_cost
 === slice_k2_hab__i1_fail ===
-[STUB] Your gunner’s fire fails to stop the cutter reaching the hab. Its crew enters the outer lock first. The harbourmaster names the traffic counter as your crew’s alternate route and charges your ship five hundred credits for the extra docking work. The rescue can still begin, with the cutter inside and the sound of the exchange giving your ship away.
+Your gunner’s fire goes wide where it matters. The cutter takes the hits it can afford and docks anyway, grapples biting into the arm.
+“They are in my outer lock,” the harbourmaster says. “I will walk you round to the service berth myself, by the board. Five hundred for the berth hands, and I am sorry to ask it.” Behind her voice, an old pump keeps up its tired sound. The shots have gone out on the lane for anyone to log.
 ~ temp before_credits = res("Credits")
 ~ temp before_pursuit = res("Pursuit")
 ~ add("Credits", -500)
 ~ add("Pursuit", 1)
-~ note("cost", "[STUB] Scheduled: Credits -500, Pursuit +1. Applied: " + "Credits " + (res("Credits") - before_credits) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". The harbourmaster settles with your crew; gunfire exposes your ship.")
+~ note("cost", "Scheduled: Credits -500, Pursuit +1. Applied: " + "Credits " + (res("Credits") - before_credits) + "; " + "Pursuit " + (res("Pursuit") - before_pursuit) + ". The hab’s berth hands bring you in; the shots were heard down the lane.")
 -> slice_k2_hab__arrival_fail
 === slice_k2_hab__i2_clean ===
-[STUB] Your sensor operator spoils the cutter’s approach while a crew member offers it a clear way out. The cutter takes that route instead of the docking arm. The harbourmaster transfers a thousand credits to your ship for keeping the approach usable. Her open channel carries the bargain, but no shots: the hab can receive your crew before the cutter finds another reason to stay.
+Your sensors pour noise across the cutter’s, and on the open channel your crew offers it the lane outward and no questions after. A long pause. Then the cutter turns from the arm and takes the offer.
+The harbourmaster heard every word. “That cost the hab no round and no sealant,” she says. “The council pays for that kind of work. A thousand, in stores.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1000)
-~ note("gain", "[STUB] Scheduled: Credits +1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster settles with your crew.")
+~ note("gain", "Scheduled: Credits +1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Council-voted hab stores, for a quiet approach, booked to your ship at their value.")
 -> slice_k2_hab__arrival_clean
 === slice_k2_hab__i2_cost ===
-[STUB] The cutter accepts the crew member’s bargain after your sensor operator holds it off the docking arm. The harbourmaster supplies the agreed departure support and bills your crew five hundred credits for it. The cutter leaves a damaged docking arm behind. Your crew carries the charge for putting it outside the rescue, and the hab’s council must account for the stores used in that bargain.
+Blind and offered a way out, the cutter takes the bargain, but it backs off the docking arm with its grapples still set. The end clamp tears away with it.
+The harbourmaster logs the clamp at five hundred and bills it to your ship. “And the council will ask me,” she adds, “why a raider was promised anything on an open channel. The whole hab heard your crew promise it.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -500)
-~ note("cost", "[STUB] Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster settles with your crew.")
+~ note("cost", "Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". You pay for the docking arm’s torn clamp.")
 -> slice_k2_hab__arrival_cost
 === slice_k2_hab__i2_fail ===
-[STUB] The cutter ignores the crew member’s offer and docks before your sensor operator can spoil its approach. The harbourmaster sends your crew through the traffic counter instead. She bills your ship fifteen hundred credits for the emergency support committed to the bargain. The cutter’s crew is inside the outer lock, but the traffic counter gives the rescue a route onward.
+Your crew offers stores to leave, and the hab sets a crate of sealant out on the arm to make the offer real. The cutter takes the crate. Then it docks.
+“Fifteen hundred,” the harbourmaster says. “Those were our stores, promised on your crew’s word. The council will want them back in money.” A pause. “Their crew is in my outer lock. Come in by the service berth.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1500)
-~ note("cost", "[STUB] Scheduled: Credits -1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster settles with your crew.")
+~ note("cost", "Scheduled: Credits -1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". You repay the hab stores promised away on your crew’s word.")
 -> slice_k2_hab__arrival_fail
 === slice_k2_hab__arrival_clean ===
-[STUB] The hab lanes are still unsealed. The harbourmaster has the switch ready when your crew reaches the traffic counter. # bg:hab
+The lanes are still unsealed, and when your crew reaches the traffic counter the harbourmaster already has her hand beside the switch. # bg:hab
 -> slice_k2_hab__rescue
 === slice_k2_hab__arrival_cost ===
-[STUB] The docking arm is damaged. The harbourmaster has cleared a route to the traffic counter. # bg:hab
+The docking arm holds your ship at a slant, and your crew comes aboard over its bent end. # bg:hab
 -> slice_k2_hab__rescue
 === slice_k2_hab__arrival_fail ===
-[STUB] The cutter’s crew is already inside the outer lock. The harbourmaster keeps the route through the traffic counter available. # bg:hab
+The cutter’s crew is already inside the outer lock, and somewhere past the counter a hatch is being tried. # bg:hab
 -> slice_k2_hab__rescue
 === slice_k2_hab__rescue ===
-[STUB] Warm dust and old solder hang over the hab traffic counter. The harbourmaster stands by a ledger older than the clerk. Behind her, the failing hab still holds its adult residents out of sight. She has a route for a ferry and a connection to the ledger and manifest core. Neither will stay available for long. Stores and decks need the council’s vote; your crew can carry out the people or pull the records, but not do both properly.
-[STUB] The harbourmaster puts her hand on the switch, the way you would close a door you meant to stay shut. The manifest connection shows a header for six identifiers. Your crew waits at the counter while she keeps the ferry route open.
+Warm dust and old solder. Under the low hab lights the traffic counter holds the weapons log, open, and a ledger older than the clerk behind it. New tape covers an indicator on the harbourmaster’s board.
+“The seals will not hold for both. I can seal the lanes one by one and ferry from them, or the core comes out with you: ledger and manifest. Not both properly. The council voted you stores and decks. It did not vote which.”
+She puts her hand on the switch and throws it, the way you would close a door you meant to stay shut. The hum from the covered output stops. On her board, the manifest core shows a header and six entries waiting.
 -> slice_k2_hab__rescue_menu
 === slice_k2_hab__rescue_menu ===
-+ [\[STUB\] Seal the lanes and ferry the residents out #hint:\[STUB\] Leadership / Pilot]
++ [Seal the lanes and ferry the residents out #hint:Leadership / Pilot]
     -> roll("Leadership,Pilot", 8, "", -> slice_k2_hab__r0_clean, -> slice_k2_hab__r0_cost, -> slice_k2_hab__r0_fail)
-+ [\[STUB\] Pull the ledger and manifest core #hint:\[STUB\] Electronics / Mechanic]
++ [Pull the ledger and manifest core #hint:Electronics / Mechanic]
     -> roll("Electronics,Mechanic", 8, "", -> slice_k2_hab__r1_clean, -> slice_k2_hab__r1_cost, -> slice_k2_hab__r1_fail)
-+ [\[STUB\] Split the crew and do both badly #hint:\[STUB\] Tactics / Persuade]
++ [Split the crew and do both badly #hint:Tactics / Persuade]
     -> roll("Tactics,Persuade", 8, "", -> slice_k2_hab__r2_clean, -> slice_k2_hab__r2_cost, -> slice_k2_hab__r2_fail)
 === slice_k2_hab__r0_clean ===
 ~ k2_people_first = true
 ~ k2_records_saved = false
-[STUB] Your pilot keeps the ferry moving while the harbourmaster closes each lane behind the departing residents. Voices stay off the open channel; only the lock’s cycling reaches the traffic counter. The harbourmaster credits your crew in the evacuation record for giving the people a route out. The core is left behind. A header copy reaches your crew instead: enough to retain the manifest’s count, but not its complete entries.
+Your crew works the lanes one at a time. The harbourmaster calls each from the counter; a voice answers that the lane is clear; a seal closes behind it; the lock cycles, and cycles again. The residents never pass the counter.
+When the last lane is shut she writes your ship into the ledger by name, under eleven clean years, and reads it out for the watch. The core went dark while your crew worked. Only its header reached the counter.
 ~ temp before_renown = res("Renown")
 ~ add("Renown", 1)
-~ note("gain", "[STUB] Scheduled: Renown +1. Applied: " + "Renown " + (res("Renown") - before_renown) + ". The harbourmaster records the work and settles with your crew.")
+~ note("gain", "Scheduled: Renown +1. Applied: " + "Renown " + (res("Renown") - before_renown) + ". The harbourmaster writes your ship into the hab’s ledger.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r0_cost ===
 ~ k2_people_first = true
 ~ k2_records_saved = false
-[STUB] The ferry carries the residents out under the harbourmaster’s direction, but the support she supplies empties stores meant for the hab. The harbourmaster bills your crew a thousand credits to cover them. The ledger core cannot be brought out in the time left. The harbourmaster passes across the manifest header before the connection closes, then returns to the switch. The people have a route; your crew is charged for keeping it open.
+The ferry runs, but it runs on the hab’s stores: sealant, spare gaskets, air bottled for a later week. The harbourmaster counts them out against the council’s vote and bills the remainder to your ship, a thousand.
+A voice at the counter reports the lower lane clear. The lock cycles. The core has closed by the time anyone can reach it; a clerk tears off its header and hands it across without a word.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1000)
-~ note("cost", "[STUB] Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster records the work and settles with your crew.")
+~ note("cost", "Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The ferry burned hab stores the council had not voted to spend.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r0_fail ===
 ~ k2_people_first = true
 ~ k2_records_saved = false
-[STUB] The ferry cannot clear the route your crew tried to seal. The harbourmaster points to the docking arm as the next transfer route and keeps the residents off the open channel. She bills your ship five hundred credits for another ferry attempt there. The core connection closes before the complete manifest can be pulled. Its header reaches the counter instead, carried onward with the route your crew must now arrange.
+The lane your crew tries to seal will not hold. Its seal reads good, then not, then good again, and the harbourmaster stops trusting it before anyone else does.
+“The docking arm,” she says. “We ferry from there.” She bills your ship five hundred for the second run and is already calling the lanes toward it. The residents have a route. The core shuts while she talks; its header is all the counter keeps.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -500)
-~ note("cost", "[STUB] Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster records the work and settles with your crew.")
+~ note("cost", "Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". A second ferry run, from the docking arm.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r1_clean ===
 ~ k2_people_first = false
 ~ k2_records_saved = true
-[STUB] Your engineer brings the ledger and manifest core across the traffic counter before its connection fails. The harbourmaster pays your crew fifteen hundred credits for carrying the hab’s record onward. She keeps the ferry route in her own hands while the residents wait behind the sealed lanes. The whole manifest can now be read from the recovered core; the payment has bought a record’s survival rather than a completed evacuation.
+Your engineer opens the core housing under the counter and brings the ledger and manifest out whole, a moment before the connection fails.
+The harbourmaster signs fifteen hundred in stores over to your ship. “The council voted that the hab’s record should outlive the hab,” she says, her palm flat on the ledger. Behind the sealed lanes, the residents wait on her ferry, and on her alone.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1500)
-~ note("gain", "[STUB] Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster records the work and settles with your crew.")
+~ note("gain", "Scheduled: Credits +1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Council-voted hab stores, for carrying the record out, booked to your ship at their value.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r1_cost ===
 ~ k2_people_first = false
 ~ k2_records_saved = true
-[STUB] The complete manifest reaches your engineer’s copy, but the failing connection damages the equipment carrying it. The harbourmaster can supply a replacement from council stores against a fifteen-hundred-credit charge to your crew. Your ship’s account receives the charge. Behind the counter, she keeps the residents waiting on her ferry route. The ledger and manifest leave intact, with your crew billed for the copy they can keep.
+The core comes out complete, but the failing connection burns through your engineer’s recovery rig doing it. Smoke, then the smell of solder over the dust.
+A replacement rig from council stores is fifteen hundred, and the harbourmaster enters it against your ship before she turns back to her board. The residents are still behind the lanes. The copy in your crew’s hands is whole.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1500)
-~ note("cost", "[STUB] Scheduled: Credits -1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster records the work and settles with your crew.")
+~ note("cost", "Scheduled: Credits -1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". A recovery rig from council stores, to replace the one the core burned out.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r1_fail ===
 ~ k2_people_first = false
 ~ k2_records_saved = false
-[STUB] The core connection closes before your engineer can pull the complete manifest. The harbourmaster points your crew to the traffic counter’s retained header as the next record to carry out. Your ship is billed five hundred credits for the failed recovery equipment. She keeps the ferry route in hand while a clerk passes over the fragment. It records a count, but the missing entries cannot be reconstructed from it.
+The connection closes under your engineer’s hands. The core goes dark and stays dark.
+A clerk passes over what the counter kept: the header and nothing under it. The harbourmaster bills your ship five hundred for the burned recovery gear and takes the ferry back into her own hands. Behind her the lanes start closing, one after another, without your crew.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -500)
-~ note("cost", "[STUB] Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster records the work and settles with your crew.")
+~ note("cost", "Scheduled: Credits -500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Recovery gear burned out on a failed pull.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r2_clean ===
 ~ k2_people_first = false
 ~ k2_records_saved = true
-[STUB] The divided crew brings the complete manifest to the counter while the pilot keeps only part of the ferry route moving. The harbourmaster pays your ship a thousand credits for carrying the ledger onward, then turns back to the residents still waiting behind the sealed lanes. The core is readable; the evacuation is unfinished. Your crew receives the payment beside a record of the ferry work the harbourmaster still has to arrange.
+Half your crew pulls the core; half keeps a single lane moving. The manifest comes out complete. The lane clears, and the one beside it does not.
+The harbourmaster signs a thousand in stores over for the record and writes the unfinished lanes under it in the same hand. “The council will want both entries,” she says. “What was carried and what was not.”
 ~ temp before_credits = res("Credits")
 ~ add("Credits", 1000)
-~ note("gain", "[STUB] Scheduled: Credits +1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster records the work and settles with your crew.")
+~ note("gain", "Scheduled: Credits +1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Council-voted hab stores, for the record, booked to your ship at their value; the ferry is left unfinished.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r2_cost ===
 ~ k2_people_first = false
 ~ k2_records_saved = false
-[STUB] Your crew’s divided effort leaves the ferry route unfinished and the core copy incomplete. The harbourmaster takes charge of the next transfer through the docking arm. She bills your ship a thousand credits for the stores used on both attempts. A clerk returns a manifest header rather than the complete entries. The next route is clear enough to name, but neither task has received the crew it needed.
+Your crew divides and neither half is enough. The core copy stops partway. The lane stalls with its lock half cycled.
+The harbourmaster takes the next transfer through the docking arm herself and bills your ship a thousand for stores spent twice on the same hour. A clerk hands across the manifest header. Under it, nothing came through.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1000)
-~ note("cost", "[STUB] Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster records the work and settles with your crew.")
+~ note("cost", "Scheduled: Credits -1,000. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Hab stores spent on two half-finished jobs.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__r2_fail ===
 ~ k2_people_first = false
 ~ k2_records_saved = false
-[STUB] The divided crew cannot keep either connection long enough to finish its task. The harbourmaster directs the next ferry attempt through the docking arm and gives your crew the traffic counter’s retained manifest header. She bills your ship fifteen hundred credits for the equipment and stores consumed. The residents remain out of sight. The header and the harbourmaster’s directions give your crew something to carry forward besides the bill.
+Neither connection holds long enough. The core goes dark mid-copy; the lane your crew opened has to be sealed again, empty.
+The harbourmaster bills fifteen hundred for the gear and stores consumed, and sends the next ferry through the docking arm on her own watch. Her clerk gives your crew the header the counter kept. The residents remain behind the lanes, and the harbourmaster is already calling them by name.
 ~ temp before_credits = res("Credits")
 ~ add("Credits", -1500)
-~ note("cost", "[STUB] Scheduled: Credits -1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". The harbourmaster records the work and settles with your crew.")
+~ note("cost", "Scheduled: Credits -1,500. Applied: " + "Credits " + (res("Credits") - before_credits) + ". Gear and hab stores consumed with neither job done.")
 -> slice_k2_hab__evidence
 === slice_k2_hab__evidence ===
 { k2_records_saved:
-[STUB] Manifest copy:
-[STUB] NAREL
-[STUB] VOSUM
-[STUB] ELTAR
-[STUB] MAVEN
-[STUB] RUDAS
-[STUB] KELOR — no match on file
+Manifest copy:
+NAREL
+VOSUM
+ELTAR
+MEVAR
+OSKAV
+UTREL — no match on file
 - else:
-[STUB] Manifest fragment: header retained; six identifiers. The entries are missing.
+Manifest fragment: header retained. Six identifiers. No entries.
 }
-[STUB] The harbourmaster’s copy closes at the traffic counter. Your crew carries the recovered record onward while the hab’s next transfer is arranged. # summary
+The channel from the traffic counter closes on the harbourmaster reading the next lane from her log. # summary
 -> scene_end
