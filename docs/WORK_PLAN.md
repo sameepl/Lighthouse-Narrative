@@ -1,6 +1,6 @@
 # M0 implementation plan after planner review
 
-Status refreshed 2026-10-23 against GitHub. Source: [Codex follow-up](reviews/codex-planner-followup.md)
+Historical snapshot as of 2026-10-23. For current status see the [roadmap](ROADMAP.md) and [slice](SLICE.md). Source: [Codex follow-up](reviews/codex-planner-followup.md)
 and the [planner review](reviews/2026-10-21-m0-review.md).
 GitHub issue bodies remain the implementation source of truth; agree scope corrections before dispatch. Pending rows are plans, not completion claims.
 

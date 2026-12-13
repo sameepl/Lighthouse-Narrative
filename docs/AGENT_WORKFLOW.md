@@ -18,7 +18,7 @@ A PR declares one zone with a label (`zone:core`, `zone:feature`, `zone:content`
 |---|---|---|
 | **core** | anything | (owner review expected on `CODEOWNERS` paths) |
 | **feature** | `src/ui/**`, new files in `src/engine/**`, `tests/**`, scenes, encounter and crew/ship data, task docs | `src/engine/types.ts`, `src/engine/rules.ts`, `src/bridge/**`, `src/story/lib/**`, `src/data` schemas and `rules.json`, build and CI files |
-| **content** | `src/story/scenes/**`, `src/data/encounters/**`, `src/data/crew.json`, `src/data/ships.json`, `src/ui/assets/**` | all code, contracts, and ink `lib/` and `main.ink` |
+| **content** | `src/story/scenes/**`, `src/data/encounters/**`, `src/data/keystones/**`, `src/data/season.json`, `src/data/crew.json`, `src/data/ships.json`, `src/ui/assets/**` | all code, contracts, and ink `lib/` and `main.ink` |
 | **docs** | `docs/**` (not `docs/decisions/**`), `README.md` | code |
 
 When a core PR adds a contract file, it also adds it to the `deny` lists in `.github/zones.json`.
@@ -65,7 +65,7 @@ Decided by the owner after the stub trial and the bake-off pilot (`proposals/mod
 
 Narrative pipeline (keystones, endings, and any scene the player reads in full):
 1. **Opus drafts** from the brief, the voice files and the player-safe canon.
-2. **Automated gates** run: content lint, the branch walk, the canon guard and the forbidden-word and agency scan.
+2. **Automated gates** run via `npm run check`, including content lint, the branch walk and the canon guard. Stub lint applies to `stub_*` scenes. Review final prose for player agency, effect reasons and approved canon even when automation passes.
 3. **Independent review** by Astra, or by an Opus pass in a fresh context with a review-only brief. The reviewer lists findings with line references and severity, and tags each one **edit** or **rewrite**.
 4. **Edits** (wording, a flagged line, a lint fix) go to Sonnet as minimal diffs. **Rewrites** (voice, structure, weight) go back to Opus with the reviewer's notes.
 5. At most two review rounds. A re-review is needed only after a rewrite, not after an edit.

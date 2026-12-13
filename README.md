@@ -4,7 +4,7 @@
 **https://sameepl.github.io/Lighthouse-Narrative/**
 
 A mobile-first narrative game: space opera with dark shades, where doing right costs something.
-The first playable scene is "The Written Clause". Updates deploy automatically from `main`.
+The demo opens with **The Written Clause** and runs through four keystones. Updates deploy automatically from `main`. See the [playtest launch card](docs/playtest/LAUNCH.md).
 
 ## How it is built
 | Layer | Tech | Where |
@@ -15,7 +15,7 @@ The first playable scene is "The Written Clause". Updates deploy automatically f
 | Bridge | inkjs + zustand | `src/bridge/` |
 | UI | React + Framer Motion + Vite | `src/ui/` |
 
-Writers only touch `.ink` files: see [`docs/WRITING.md`](docs/WRITING.md).
+See the [runtime architecture](docs/ARCHITECTURE.md) and [Ink writing guide](docs/WRITING.md).
 
 ## Working with agents
 
@@ -23,17 +23,17 @@ Several coding agents can work in this repo through pull requests: see [`AGENTS.
 
 ## Develop
 ```bash
-npm install
+npm ci
 npm run dev        # dev server
 npm test           # rules, data validation, and a walk of every story branch
-npm run check      # format check + typecheck + tests + build (run before every PR)
+npm run check      # format check + content lint + typecheck + tests + build (run before every PR)
 ```
 Requires Node 22+.
 
 ## Rules in brief
 2d6 + skill + characteristic modifier against a target (usually 8+), hidden behind a **Try it** button; **Odds** reveals the maths.
 Three results: **Clean success**, **Success with a cost**, **Failure** (which always moves the story on).
-**Edge** (3 per episode) re-rolls a failure or upgrades a cost-success to clean. Tracked: Credits (reserve Cr40,000), Edge, Strain with the Compact.
+**Edge** starts at 3 per run. Spending one rerolls a failure and keeps the new result, or upgrades a success with a cost to clean without rolling again. The HUD tracks Credits, Edge, Strain, Renown and the Pursuit clock.
 
 ## Placeholders to confirm
 Marcus's characteristics and skill levels, the skill-to-characteristic pairings, the margin that triggers "success with a cost",
