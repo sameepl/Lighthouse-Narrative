@@ -4,6 +4,11 @@ export const prepareLabels = {
   title: 'Prepare assignment',
   ships: 'Ship',
   crew: 'Crew',
+  crewCount: (count: number) => `Crew selected: ${count}`,
+  crewRequired: (names: string[]) => `Required crew: ${names.join(', ')}. Additional crew are optional.`,
+  crewOptional: 'No crew are required for this job.',
+  crewAdvice:
+    'Compare the listed assist skills with the job. Which assist applies depends on the approach you take. Assigned crew stay busy for the rest of the cycle.',
   optional: 'A ship is optional. No ship is selected.',
   optionalSelected: 'A ship is optional. Cancel and reopen this offer to reset assignments.',
   required: (tag: string) => `Requires a ship tagged ${tag}.`,
