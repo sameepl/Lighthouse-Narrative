@@ -29,6 +29,10 @@ describe('Prepare projection rendering', () => {
       'The Written Clause',
       'Cost Cr0',
       'No ship is selected',
+      'Crew selected: 0',
+      'No crew are required for this job.',
+      'Which assist applies depends on the approach you take.',
+      'Assigned crew stay busy for the rest of the cycle.',
       'Upkeep Cr1000 per cycle',
       '+7 Diplomat assist',
       'Trust 0',
@@ -53,6 +57,7 @@ describe('Prepare projection rendering', () => {
     let html = render(v);
     expect(html.match(/aria-pressed="true"/g)).toHaveLength(2);
     expect(html).toContain('Assigned; busy after confirmation this cycle');
+    expect(html).toContain('Crew selected: 1');
     expect(html).toContain('Cancel and reopen this offer to reset assignments.');
     v.preparation!.crew.find(c => c.crewId === 'priya')!.busy = true;
     v.choices = v.choices.filter(c => c.command?.code !== 'ship');
@@ -70,6 +75,8 @@ describe('Prepare projection rendering', () => {
 
   it('shows required ship and exact blocking reasons supplied by the bridge', () => {
     const v = session().store.getState();
+    if (v.active?.kind !== 'encounter') throw new Error('Expected the tutorial encounter');
+    v.active = { ...v.active, entry: { ...v.active.entry, requires: { crew: ['priya'] } } };
     v.preparation!.shipRequirement = { kind: 'required', tag: 'workshop' };
     v.preparation!.ready = false;
     v.preparation!.reasons = [
@@ -81,6 +88,7 @@ describe('Prepare projection rendering', () => {
     for (const text of [
       'Requires a ship tagged workshop.',
       'Requires crew: priya.',
+      'Required crew: Priya. Additional crew are optional.',
       'Requires Cr71; Cr2 available.',
       'Before confirming:',
     ])

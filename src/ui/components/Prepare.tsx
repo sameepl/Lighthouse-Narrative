@@ -9,6 +9,10 @@ type Props = Pick<GameView, 'active' | 'preparation' | 'choices'> & {
 export function Prepare({ active, preparation, choices, onAct }: Props) {
   if (!active || !preparation) return null;
   const { ships, crew, shipRequirement, reasons, ready } = preparation;
+  const selectedCrew = crew.filter(member => member.assigned).length;
+  const requiredCrew = (active.entry.requires.crew ?? []).map(
+    id => crew.find(member => member.crewId === id)?.name ?? id,
+  );
   return (
     <section className="prepare" aria-label={labels.title}>
       <h2>
@@ -50,6 +54,9 @@ export function Prepare({ active, preparation, choices, onAct }: Props) {
         })}
       </div>
       <h3>{labels.crew}</h3>
+      <p>{labels.crewCount(selectedCrew)}</p>
+      <p>{requiredCrew.length ? labels.crewRequired(requiredCrew) : labels.crewOptional}</p>
+      <p>{labels.crewAdvice}</p>
       <div className="prepare-options">
         {crew.map(member => {
           const action = choices.find(c => c.command?.code === 'crew' && c.command.crewId === member.crewId);
